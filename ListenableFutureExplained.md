@@ -56,7 +56,8 @@ AsyncFunction<RowKey, QueryResult> queryFunction =
       return dataService.read(rowKey);
     }
   };
-ListenableFuture<QueryResult> queryFuture = Futures.transformAsync(rowKeyFuture, queryFunction, queryExecutor);
+ListenableFuture<QueryResult> queryFuture =
+    Futures.transformAsync(rowKeyFuture, queryFunction, queryExecutor);
 ```
 
 Many other operations can be supported efficiently with a `ListenableFuture` that cannot be supported with a `Future` alone.  Different operations may be executed by different executors, and a single `ListenableFuture` can have multiple actions waiting upon it.
