@@ -18,3 +18,4 @@
   * [Dagger](https://google.github.io/dagger) - a high-performance dependency injector using code generation
   * [Guice](https://github.com/google/guice) - a mature dependency injector that uses reflection
   * [Jimfs](https://github.com/google/jimfs) - an on-heap java.nio.file file system (primarily for testing)
+  * [Truth](https://github.com/google/truth) - a fluent testing framework designed to make your test assertions and failure messages more readable
