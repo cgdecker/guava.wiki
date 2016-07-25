@@ -24,7 +24,7 @@ Finally, an **exceptional result** means that the method can't provide the expec
 |:--------------|:---------------------------------|:------------------|
 | [Precondition] | "You messed up (caller)."        | [`IllegalArgumentException`], [`IllegalStateException`] |
 | Assertion     | "I messed up."                   | [`assert`], [`AssertionError`] |
-| Verification  | "Someone I depend on messed up." | [`VerifyException`] |
+| [Verification]  | "Someone I depend on messed up." | [`VerifyException`] |
 | Test assertion | "The code I'm testing messed up." | [`assertThat`], [`assertEquals`], [`AssertionError`] |
 | Impossible condition | "What the? the world is messed up!" | [`AssertionError`] |
 | Exceptional result | "No one messed up, exactly (at least in this VM)." | other checked or unchecked exceptions |
@@ -38,6 +38,7 @@ Notice that the very same condition, such as a negative employee ID, can be an "
 [`IllegalStateException`]: https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalStateException.html
 [`assert`]: https://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html
 [`AssertionError`]: https://docs.oracle.com/javase/8/docs/api/java/lang/AssertionError.html
+[Verification]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Verify.html
 [`VerifyException`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/VerifyException.html
 [`assertThat`]: http://google.github.io/truth/
 [`assertEquals`]: http://junit.sourceforge.net/javadoc/org/junit/Assert.html
