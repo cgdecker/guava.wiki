@@ -93,8 +93,8 @@ There are two ways to think of a Multimap conceptually: as a collection of mappi
 or as a mapping from unique keys to collections of values:
 
 > a -> [1, 2, 4]
-> b -> [[3|3]]
-> c -> [[5|5]]
+> b -> [3]
+> c -> [5]
 
 In general, the `Multimap` interface is best thought of in terms of the first view, but allows you to view it in either way with the `asMap()` view, which returns a `Map<K, Collection<V>>`.  Most importantly, there is no such thing as a key which maps to an empty collection: a key either maps to at least one value, or it is simply not present in the `Multimap`.
 
