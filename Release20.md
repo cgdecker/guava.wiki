@@ -32,8 +32,6 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 [Full JDiff Report](http://google.github.io/guava/releases/20.0-rc1/api/diffs/) of changes since release 19.0.
 
-Note: for some reason, this diff is showing interface methods as having changed from non-abstract to abstract, resulting in many APIs with no changes showing up as having changes.
-
 ### Significant API additions and changes
 
 #### New package! common.graph
