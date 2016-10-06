@@ -19,6 +19,7 @@
 | [[17.0|Release17]] | 2014-04-22 | [javadoc](http://google.github.io/guava/releases/17.0/api/docs/) | [API changes](http://google.github.io/guava/releases/17.0/api/diffs/) |
 | [[18.0|Release18]] | 2014-08-25 | [javadoc](http://google.github.io/guava/releases/18.0/api/docs/) | [API changes](http://google.github.io/guava/releases/18.0/api/diffs/) |
 | [[19.0|Release19]] | 2015-12-09 | [javadoc](http://google.github.io/guava/releases/19.0/api/docs/) | [API changes](http://google.github.io/guava/releases/19.0/api/diffs/) |
+| [[20.0|Release20]] | 2016-10-06 (rc1) | [javadoc](http://google.github.io/guava/releases/20.0-rc1/api/docs/) | [API changes](http://google.github.io/guava/releases/20.0-rc1/api/diffs/) |
 
 % did not include Google Collections, which existed separately at that time
 
