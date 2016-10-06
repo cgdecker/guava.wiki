@@ -1,6 +1,6 @@
 # Guava Release 20.0: Release Notes
 
-  * 20.0-rc1 was released on July 23, 2015.
+  * 20.0-rc1 was released on October 06, 2016.
 
 (See [[ReleaseHistory]].)
 
