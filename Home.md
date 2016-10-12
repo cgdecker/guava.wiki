@@ -17,6 +17,7 @@ _This wiki is a work in progress, and parts of it may still be under constructio
     * [[New collection types|NewCollectionTypesExplained]], for use cases that the JDK collections don't address as well as they could: multisets, multimaps, tables, bidirectional maps, and more.
     * [[Powerful collection utilities|CollectionUtilitiesExplained]], for common operations not provided in `java.util.Collections`.
     * [[Extension utilities|CollectionHelpersExplained]]: writing a `Collection` decorator?  Implementing `Iterator`?  We can make that easier.
+  * [[Graphs|GraphsExplained]]: An API for representing graph (node and edge) data.
   * [[Caches|CachesExplained]]: Local caching, done right, and supporting a wide variety of expiration behaviors.
   * [[Functional idioms|FunctionalExplained]]: Used sparingly, Guava's functional idioms can significantly simplify code.
   * Concurrency: Powerful, simple abstractions to make it easier to write correct concurrent code.
