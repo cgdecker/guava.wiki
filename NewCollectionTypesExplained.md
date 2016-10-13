@@ -204,13 +204,13 @@ _Note:_ `BiMap` utilities like `synchronizedBiMap` live in `Maps`.
 
 # Table
 ```
-Table<Vertex, Vertex, Double> weightedGraph = HashBasedTable.create();
-weightedGraph.put(v1, v2, 4);
-weightedGraph.put(v1, v3, 20);
-weightedGraph.put(v2, v3, 5);
+Table<DateOfBirth, LastName, PersonalRecord> records = HashBasedTable.create();
+records.put(someBirthday, "Schmo", recordA);
+records.put(someBirthday, "Doe", recordB);
+records.put(otherBirthday, "Doe", recordC);
 
-weightedGraph.row(v1); // returns a Map mapping v2 to 4, v3 to 20
-weightedGraph.column(v3); // returns a Map mapping v1 to 20, v2 to 5
+records.row(someBirthday); // returns a Map mapping "Schmo" to recordA, "Doe" to recordB
+records.column("Doe"); // returns a Map mapping someBirthday to recordB, otherBirthday to recordC
 ```
 
 Typically, when you are trying to index on more than one key at a time, you will wind up with something like `Map<FirstName, Map<LastName, Person>>`, which is ugly and awkward to use.  Guava provides a new collection type, <a href="http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html"><code>Table</code></a>, which supports this use case for any "row" type and "column" type.  `Table` supports a number of views to let you use the data from any angle, including
