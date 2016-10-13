@@ -34,6 +34,7 @@
       * [[Forwarding Decorators|CollectionHelpersExplained#forwarding-decorators]]
       * [[PeekingIterator|CollectionHelpersExplained#peekingiterator]]
       * [[AbstractIterator|CollectionHelpersExplained#abstractiterator]]
+  * [[Graphs|GraphsExplained]]
   * [[Caches|CachesExplained]]
     * [[Applicability|CachesExplained#applicability]]
     * [[Population|CachesExplained#population]]
