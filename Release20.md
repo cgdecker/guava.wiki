@@ -34,7 +34,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ### Significant API additions and changes
 
-#### New package! common.graph
+#### New package! [[common.graph|GraphsExplained]]
 
 An API for representing graph (node and edge) data.
 
