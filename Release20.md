@@ -36,7 +36,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 #### New package! [[common.graph|GraphsExplained]]
 
-An API for representing graph (node and edge) data.
+`common.graph` is a library for modeling [graph](https://en.wikipedia.org/wiki/Graph_\(discrete_mathematics\))-structured data, that is, entities and the relationships between them. Its purpose is to provide a common and extensible language for working with such data.
 
 #### common.base
 
