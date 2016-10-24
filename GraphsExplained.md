@@ -180,7 +180,7 @@ MutableGraph<Integer> graph = GraphBuilder.undirected().build();
 
 MutableValueGraph<City, Distance> roads = ValueGraphBuilder.directed().build();
 
-MutableNetwork<Webpage, Link> webSnapshot = GraphBuilder.directed()
+MutableNetwork<Webpage, Link> webSnapshot = NetworkBuilder.directed()
     .allowsParallelEdges(true)
     .nodeOrder(ElementOrder.natural())
     .expectedNodeCount(100000)
