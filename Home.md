@@ -17,7 +17,13 @@ _This wiki is a work in progress, and parts of it may still be under constructio
     * [[New collection types|NewCollectionTypesExplained]], for use cases that the JDK collections don't address as well as they could: multisets, multimaps, tables, bidirectional maps, and more.
     * [[Powerful collection utilities|CollectionUtilitiesExplained]], for common operations not provided in `java.util.Collections`.
     * [[Extension utilities|CollectionHelpersExplained]]: writing a `Collection` decorator?  Implementing `Iterator`?  We can make that easier.
-  * [[Graphs|GraphsExplained]]: An API for representing graph (node and edge) data.
+  * [[Graphs|GraphsExplained]]: a library for modeling
+[graph](https://en.wikipedia.org/wiki/Graph_\(discrete_mathematics\))-structured
+data, that is, entities and the relationships between them.  Key features include:
+    * [Graph](https://github.com/google/guava/wiki/GraphsExplained#graph): a graph whose edges are anonymous entities with no identity or information of their own.
+    * [ValueGraph](https://github.com/google/guava/wiki/GraphsExplained#valuegraph): a graph whose edges have associated non-unique values.
+    * [Network](https://github.com/google/guava/wiki/GraphsExplained#network): a graph whose edges are unique objects.
+    * Support for graphs that are mutable and immutable, directed and undirected, and several other properties.
   * [[Caches|CachesExplained]]: Local caching, done right, and supporting a wide variety of expiration behaviors.
   * [[Functional idioms|FunctionalExplained]]: Used sparingly, Guava's functional idioms can significantly simplify code.
   * Concurrency: Powerful, simple abstractions to make it easier to write correct concurrent code.
