@@ -65,7 +65,7 @@ is both a source and a target of the self-loop edge.
 
 `common.graph` is focused on providing interfaces and classes to support working
 with graphs. It does not provide functionality such as I/O or visualization
-support, and it has a very limited selection of utilities. See the [FAQ](#FAQ)
+support, and it has a very limited selection of utilities. See the [FAQ](#faq)
 for more on this topic.
 
 As a whole, `common.graph` supports graphs of the following varieties:
