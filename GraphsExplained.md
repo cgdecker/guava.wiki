@@ -310,7 +310,7 @@ information.
 On the other hand, a parameter type of `ImmutableGraph` is generally a nuisance
 to callers. Instead, accept `Graph`.
 
-Warning: as noted [elsewhere](#graph-elements-nodes-and-edges), it is almost
+**Warning**: as noted [elsewhere](#graph-elements-nodes-and-edges), it is almost
 always a bad idea to modify an element (in a way that affects its `equals()`
 behavior) while it is contained in a collection. Undefined behavior and bugs
 will result. It's generally best to avoid using mutable objects as elements of
