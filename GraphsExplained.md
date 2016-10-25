@@ -201,25 +201,31 @@ MutableNetwork<Webpage, Link> webSnapshot = NetworkBuilder.directed()
 *   You don't need to specify the node and edge types on the `Builder`;
     specifying them on the graph type itself is sufficient.
 *   The `build()` method returns a `Mutable` subtype of the associated graph
-    type, which provides mutation methods; more on this below ("Mutable and
-    Immutable graphs").
+    type, which provides mutation methods; more on this in ["`Mutable` and
+    `Immutable` graphs"](#mutable-and-immutable-graphs), below.
 
-### Builder constraints vs. optimizations
+### Builder constraints vs. optimization hints
 
 The `Builder` types generally provide two types of options: constraints and
 optimization hints.
 
-Constraints determine _behavior_: does this graph allow self-loops?, are its
-edges sorted?, and so forth.
+Constraints specify behaviors and properties that graphs created by a given
+`Builder` instance must satisfy, such as:
+
+*   whether the graph is directed
+*   whether this graph allows self-loops
+*   whether this graph's edges are sorted
+
+and so forth.
 
 Optimization hints may optionally be used by the implementation class to
-increase efficiency, e.g., to determine the type or initial size of internal
-data structures. They are not guaranteed to have any effect.
+increase efficiency, for example, to determine the type or initial size of
+internal data structures. They are not guaranteed to have any effect.
 
-Graph types provide accessors corresponding to `Builder`-specified constraints,
-but not for `Builder`-specified optimizations.
+Each graph type provides accessors corresponding to its `Builder`-specified
+constraints, but does not provide accessors for optimization hints.
 
-## Mutable and Immutable graphs
+## `Mutable` and `Immutable` graphs
 
 ### `Mutable*` types
 
@@ -233,7 +239,7 @@ mutation methods:
     *   [`MutableGraph`]
         *   `putEdge(nodeU, nodeV)`
         *   `removeEdge(nodeU, nodeV)`
-    *   [`MutableValueGraph`]:
+    *   [`MutableValueGraph`]
         *   `putEdgeValue(nodeU, nodeV, value)`
         *   `removeEdge(nodeU, nodeV)`
     *   [`MutableNetwork`]
@@ -304,12 +310,12 @@ information.
 On the other hand, a parameter type of `ImmutableGraph` is generally a nuisance
 to callers. Instead, accept `Graph`.
 
-Warning: as noted [elsewhere](#elements-nodes-and-edges), it is almost always a
-bad idea to modify an element (in a way that affects its `equals()` behavior)
-while it is contained in a collection. Undefined behavior and bugs will result.
-It's generally best to avoid using mutable objects as elements of an
-`Immutable*` instance at all, as many users may expect your "immutable" object
-to be deeply immutable.
+Warning: as noted [elsewhere](#graph-elements-nodes-and-edges), it is almost
+always a bad idea to modify an element (in a way that affects its `equals()`
+behavior) while it is contained in a collection. Undefined behavior and bugs
+will result. It's generally best to avoid using mutable objects as elements of
+an `Immutable*` instance at all, as many users may expect your "immutable"
+object to be deeply immutable.
 
 ## Graph elements (nodes and edges)
 
@@ -323,7 +329,21 @@ to be deeply immutable.
     ordering must be consistent with equals (as defined by the `Comparator` and
     `Comparable` interfaces).
 
-Graph elements must also be non-null.
+If graph elements have mutable state:
+
+*   the mutable state must not be reflected in the `equals()/hashCode()` methods
+    (this is discussed in the `Map` documentation in detail)
+*   don't construct multiple elements that are equal to each other and expect
+    them to be interchangeable. In particular, when adding such elements to a
+    graph, you should create them once and store the reference if you will need
+    to refer to those elements more than once during creation (rather than
+    passing `new MyMutableNode(id)` to each `add*()` call).
+
+If you need to store mutable per-element state, one option is to use immutable
+elements and store the mutable state in a separate data structure (e.g. an
+element-to-state map).
+
+Graph elements must be non-null.
 
 ## Library contracts and behaviors
 
@@ -358,9 +378,9 @@ Similarly, `hashCode()` is defined in our implementations to be the output of
 `System.identityHashCode(this)`, i.e., the default behavior for
 `Object.hashCode()`.
 
-If you want to compare two graphs based on their structural properties, use
-[`Graphs`].equivalent(); there are overloads for `Graph`, `ValueGraph`, and
-`Network` arguments.
+If you want to compare two graphs based on their structural properties, use the
+[`Graphs`]`.equivalent()` utilities; there are overloads for `Graph`,
+`ValueGraph`, and `Network` arguments.
 
 ```java
 Graph<Integer> graph1, graph2;
@@ -384,8 +404,8 @@ if (Graphs.equivalent(network1, network2)) { ... }
 Accessors which return collections:
 
 *   may return views of the graph; modifications to the graph which affect a
-    view (e.g. calling `addNode(n)` or `removeNode(n)` while iterating through
-    `nodes()`) are not supported and may result in
+    view (for example, calling `addNode(n)` or `removeNode(n)` while iterating
+    through `nodes()`) are not supported and may result in throwing
     `ConcurrentModificationException`.
 *   will return empty collections if their inputs are valid but no elements
     satisfy the request (for example: `adjacentNodes(node)` will return an empty
@@ -394,7 +414,7 @@ Accessors which return collections:
 Accessors will throw `IllegalArgumentException` if passed an element that is not
 in the graph.
 
-Accessors take Object parameters rather than generic type specifiers to match
+Accessors take `Object` parameters rather than generic type specifiers to match
 the pattern established by the Java Collections Framework.
 
 ### Synchronization
@@ -407,25 +427,11 @@ Generally speaking, the built-in mutable implementations provide no
 synchronization guarantees, but the `Immutable*` classes (by virtue of being
 immutable) are thread-safe.
 
-### Elements (nodes and edges)
+### Element objects
 
 The node, edge, and value objects that you add to your graphs are irrelevant to
 the built-in implementations; they're just used as keys to internal data
 structures. This means that nodes/edges may be shared among graph instances.
-
-If graph elements have mutable state:
-
-*   the mutable state must not be reflected in the `equals()/hashCode()` methods
-    (this is discussed in the `Map` documentation in detail)
-*   don't construct multiple elements that are equal to each other and expect
-    them to be interchangeable. In particular, when adding such elements to a
-    graph, you should create them once and store the reference if you will need
-    to refer to those elements more than once during creation (rather than
-    passing `new MyMutableNode(id)` to each `add*()` call).
-
-If you need to store mutable per-element state, one option is to use immutable
-elements and store the mutable state in a separate data structure (e.g. an
-element-to-state map).
 
 ## Notes for implementors
 
@@ -550,25 +556,25 @@ Set<String> inEdgesOfFour = network.inEdges(4); // throws; node not in graph
 ### Traversing an undirected graph node-wise
 
 ```java
-// Visit nodes reachable from `node`.
-void depthFirstTraverse(N node) {
-  if (!isVisited(node)) {
-    visit(node);
-    for (N successor : graph.successors(node)) {
-      depthFirstTraverse(successor);
-    }
+// Return all nodes 2 steps away from node (ignoring edge direction, if any).
+Set<N> getTwoHopNeighbors(Graph<N> graph, N node) {
+  Set<N> twoHopNeighbors = new HashSet<>();
+  for (N neighbor : graph.adjacentNodes(node)) {
+    twoHopNeighbors.addAll(graph.adjacentNodes(neighbor));
   }
+  twoHopNeighbors.remove(node);
+  return twoHopNeighbors;
 }
 ```
 
 ### Traversing a directed graph edge-wise
 
 ```java
-// Update the shortest-path weighted distances of the successors to {@code node}
+// Update the shortest-path weighted distances of the successors to "node"
 // in a directed Network (inner loop of Dijkstra's algorithm)
 // given a known distance for {@code node} stored in a {@code Map<N, Double>},
 // and a {@code Function<E, Double>} for retrieving a weight for an edge.
-void updateDistancesFrom(N node) {
+void updateDistancesFrom(Network<N, E> network, N node) {
   double nodeDistance = distances.get(node);
   for (E outEdge : network.outEdges(node)) {
     N target = network.target(outEdge);
@@ -602,8 +608,8 @@ This is answered in the ["Capabilities"](#capabilities) section, above.
 
 ### `common.graph` doesn’t have feature/algorithm X, can you add it?
 
-Maybe. You can email us at `guava-discuss@googlegroups.com` or open an issue on
-GitHub.
+Maybe. You can email us at `guava-discuss@googlegroups.com` or [open an issue on
+GitHub](https://github.com/google/guava/issues).
 
 Our philosophy is that something should only be part of Guava if (a) it fits in
 with Guava’s core mission and (b) there is good reason to expect that it will be
@@ -620,7 +626,7 @@ libraries will provide most capabilities.
 
 Not at this time. Graphs in the low millions of nodes should be workable, but
 you should think of this library as analogous to the Java Collections Framework
-types (Map, List, Set, ...).
+types (`Map`, `List`, `Set`, and so on).
 
 ### Why should I use it instead of something else?
 
