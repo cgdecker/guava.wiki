@@ -1,21 +1,22 @@
 # Guava Release 20.0: Release Notes
 
+  * 20.0 was released on October 28, 2016.
   * 20.0-rc1 was released on October 06, 2016.
 
 (See [[ReleaseHistory]].)
 
 API documentation:
-  * [guava](http://google.github.io/guava/releases/20.0-rc1/api/docs/)
-  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/20.0-rc1)
+  * [guava](http://google.github.io/guava/releases/20.0/api/docs/)
+  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/20.0)
 
 ## Using Guava in your project
 
 |     | **Guava** | **Guava (GWT)** |
 |:----|:----------|:----------------|
-| **Maven Identifier** | [com.google.guava:guava:20.0-rc1](http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C20.0-rc1%7Cbundle) | [com.google.guava:guava-gwt:20.0-rc1](http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava-gwt%7C20.0-rc1%7Cbundle) |
-| **Jar** | [guava-20.0-rc1.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava/20.0-rc1/guava-20.0-rc1.jar) | [guava-gwt-20.0-rc1.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/20.0-rc1/guava-gwt-20.0-rc1.jar) |
-| **Javadoc** | [guava-20.0-rc1-javadoc.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava/20.0-rc1/guava-20.0-rc1-javadoc.jar) | [guava-gwt-20.0-rc1-javadoc.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/20.0-rc1/guava-gwt-20.0-rc1-javadoc.jar) |
-| **Sources** | [guava-20.0-rc1-sources.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava/20.0-rc1/guava-20.0-rc1-sources.jar) | [guava-gwt-20.0-rc1-sources.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/20.0-rc1/guava-gwt-20.0-rc1-sources.jar) |
+| **Maven Identifier** | [com.google.guava:guava:20.0](http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C20.0%7Cbundle) | [com.google.guava:guava-gwt:20.0](http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava-gwt%7C20.0%7Cbundle) |
+| **Jar** | [guava-20.0.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava/20.0/guava-20.0.jar) | [guava-gwt-20.0.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/20.0/guava-gwt-20.0.jar) |
+| **Javadoc** | [guava-20.0-javadoc.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava/20.0/guava-20.0-javadoc.jar) | [guava-gwt-20.0-javadoc.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/20.0/guava-gwt-20.0-javadoc.jar) |
+| **Sources** | [guava-20.0-sources.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava/20.0/guava-20.0-sources.jar) | [guava-gwt-20.0-sources.jar](http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/20.0/guava-gwt-20.0-sources.jar) |
 
 See [[UseGuavaInYourBuild]] for help integrating Guava into your build environment.
 
@@ -30,7 +31,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ## API Changes
 
-[Full JDiff Report](http://google.github.io/guava/releases/20.0-rc1/api/diffs/) of changes since release 19.0.
+[Full JDiff Report](http://google.github.io/guava/releases/20.0/api/diffs/) of changes since release 19.0.
 
 ### Significant API additions and changes
 
