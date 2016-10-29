@@ -407,7 +407,7 @@ Table<String, Character, Integer> table = Tables.newCustomTable(
 ```
 
 ### `transpose`
-The <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Tables.html#transpose(com.google.common.collect.Table)'><code>transpose(Table&lt;R, C, V&gt;)</code></a> method allows you to view a `Table<R, C, V>` as a `Table<C, R, V>`.  For example, if you're using a `Table` to model a weighted digraph, this will let you view the graph with all the edges reversed.
+The <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Tables.html#transpose(com.google.common.collect.Table)'><code>transpose(Table&lt;R, C, V&gt;)</code></a> method allows you to view a `Table<R, C, V>` as a `Table<C, R, V>`.
 
 ### Wrappers
 These are the familiar unmodifiability wrappers you know and love.  Consider, however, using <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html'><code>ImmutableTable</code></a> instead in most cases.
