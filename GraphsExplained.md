@@ -636,11 +636,11 @@ you need if this library doesn't support it!
 The main competitors to this library (for Java) are: [JUNG](http://jung.sf.net)
 and [JGraphT](http://jgrapht.org/).
 
-`JUNG` was co-created by `jrtom@` (the `common.graph` lead) in 2003, and he
-still maintains it. It’s fairly mature and full-featured and is widely used, but
-has a lot of cruft and inefficiencies. Now that `common.graph` has been released
-externally, he plans to create a new version of `JUNG` which uses `common.graph`
-for its data model.
+`JUNG` was co-created by Joshua O'Madadhain (the `common.graph` lead) in 2003,
+and he still maintains it. JUNG is fairly mature and full-featured and is widely
+used, but has a lot of cruft and inefficiencies. Now that `common.graph` has
+been released externally, he plans to create a new version of `JUNG` which uses
+`common.graph` for its data model.
 
 `JGraphT` is another third-party Java graph library that’s been around for a
 while. We're not as familiar with it, so we can’t comment on it in detail, but
@@ -651,6 +651,24 @@ specific requirements. But just as you wouldn’t normally implement your own ha
 table in Java (instead of using `HashMap` or `ImmutableMap`), you should
 consider using `common.graph` (or, if necessary, another existing graph library)
 for all the reasons listed above.
+
+## Major Contributors
+
+`common.graph` has been a team effort, and we've had help from a number of
+people both inside and outside Google, but these are the people that have had
+the greatest impact.
+
+*   **Omar Darwish** did a lot of the early implementations, and set the
+    standard for the test coverage.
+*   [**James Sexton**](https://github.com/bezier89) has been the single most
+    prolific contributor to the project and has had a significant influence on
+    its direction and its designs. He's responsible for some of the key
+    features, and for the efficiency of the implementations that we provide.
+*   [**Joshua O'Madadhain**](https://github.com/jrtom) started the
+    `common.graph` project after reflecting on the strengths and weaknesses of
+    [JUNG](http://jung.sf.net), which he also helped to create. He leads the
+    project, and has reviewed or written virtually every aspect of the design
+    and the code.
 
 [`Graph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/Graph.html
 [`MutableGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableGraph.html
