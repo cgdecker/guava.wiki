@@ -168,7 +168,7 @@ invokable.isOverridable()
 
 JDK:
 ```
-for (Annotation annotation : method.getParameterAnnotations[0]) {
+for (Annotation annotation : method.getParameterAnnotations()[0]) {
   if (annotation instanceof Nullable) {
     return true;
   }
