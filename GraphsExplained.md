@@ -110,7 +110,7 @@ comparing graphs).
 low-level operators for dealing with node-to-node relationships, such as
 `successors(node)`, `adjacentNodes(node)`, and `inDegree(node)`. Its nodes are
 first-class unique objects; you can think of them as analogous to `Map` keys
-into the `Graph` internal data structures
+into the `Graph` internal data structures.
 
 Example use case: `Graph<BuildTarget>`, that represents the dependencies between
 `BuildTarget` entities.
@@ -153,7 +153,7 @@ identity or properties of their own. You should use `Graph` if each pair of
 nodes is connected by at most one edge, and you don't need to associate any
 information with edges.
 
-[`ValueGraph`] has edges which have values, i.e., edge weights or labels that
+[`ValueGraph`] has edges which have values (e.g., edge weights or labels) that
 may or may not be unique. You should use `ValueGraph` if each pair of nodes is
 connected by at most one edge, and you need to associate information with edges
 that may be the same for different edges (for example, edge weights).
@@ -359,7 +359,7 @@ graph. If they're not already present, they're silently added to the graph:
 Graph<Integer> graph = GraphBuilder.directed().build();  // graph is empty
 graph.putEdge(1, 2);  // this adds 1 and 2 as nodes of this graph, and puts
                       // an edge between them
-if (graph.nodes().contains(1)) // evaluates to "true" {
+if (graph.nodes().contains(1)) {  // evaluates to "true"
   ...
 }
 ```
@@ -433,6 +433,10 @@ The node, edge, and value objects that you add to your graphs are irrelevant to
 the built-in implementations; they're just used as keys to internal data
 structures. This means that nodes/edges may be shared among graph instances.
 
+By default, node and edge objects are insertion-ordered (that is, are visited
+by the `Iterator`s for `nodes()` and `edges()` in the order in which they were
+added to the graph, as with `LinkedHashSet`).
+
 ## Notes for implementors
 
 ### Storage models
@@ -440,7 +444,7 @@ structures. This means that nodes/edges may be shared among graph instances.
 `common.graph` supports multiple mechanisms for storing the topology of a graph,
 including:
 
-*   the Graph implementation stores the topology (for example, by storing a
+*   the graph implementation stores the topology (for example, by storing a
     `Map<N, Set<N>>` that maps nodes onto their adjacent nodes); this implies
     that the nodes are just keys, and can be shared among graphs
 *   the nodes store the topology (for example, by storing a `List<E>` of
@@ -464,10 +468,9 @@ semantics, including:
     attempts to modify the collection in any way will throw an exception, and
     modifications to the graph will be reflected in the collection.
 3.  Collection is a mutable copy: it may be modified, but modifications to the
-    graph will **not** be reflected in the collection, and vice versa.
-4.  Collection exposes the internal data directly: it may be modified, and
-    modifications to the graph will be reflected in the collection, and vice
-    versa.
+    collection will **not** be reflected in the graph, and vice versa.
+4.  Collection is a modifiable view: it may be modified, and modifications to
+    the collection will be reflected in the graph, and vice versa.
 
 (In theory one could return a collection which passes through writes in one
 direction but not the other (collection-to-graph or vice-versa), but this is
@@ -542,8 +545,8 @@ MutableNetwork<Integer, String> network = NetworkBuilder.directed().build();
 network.addNode(1);
 network.addEdge("2->3", 2, 3);  // also adds nodes 2 and 3 if not already present
 
-Set<Integer> successorsOfTwo = network.successors(2);  // returns {3`
-Set<String> outEdgesOfTwo = network.outEdges(2);   // returns {"2->3"`
+Set<Integer> successorsOfTwo = network.successors(2);  // returns {3}
+Set<String> outEdgesOfTwo = network.outEdges(2);   // returns {"2->3"}
 
 network.addEdge("2->3 too", 2, 3);  // throws; Network disallows parallel edges
                                     // by default
@@ -556,7 +559,8 @@ Set<String> inEdgesOfFour = network.inEdges(4); // throws; node not in graph
 ### Traversing an undirected graph node-wise
 
 ```java
-// Return all nodes 2 steps away from node (ignoring edge direction, if any).
+// Return all nodes reachable by traversing 2 edges starting from "node"
+// (ignoring edge direction and edge weights, if any, and not including "node").
 Set<N> getTwoHopNeighbors(Graph<N> graph, N node) {
   Set<N> twoHopNeighbors = new HashSet<>();
   for (N neighbor : graph.adjacentNodes(node)) {
