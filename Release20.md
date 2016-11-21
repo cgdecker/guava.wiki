@@ -22,6 +22,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ## GWT notes
 
+- [**Known issue:**](https://github.com/google/guava/issues/2638) If you see `No source code is available for type java.lang.InterruptedException`, add `<inherits name="java.lang.Lang"/>` to your `.gwt.xml`.
 - Guava 20.0 *requires* GWT 2.8.0.
 - Additionally, Guava 20.0 no longer works with the deprecated GWT "classic" Dev Mode. It continues to work with Super Dev Mode.
 
