@@ -24,8 +24,8 @@ It's common to create I/O utility methods that help you to avoid dealing with st
 
 To address this, Guava has a set of abstractions over different types of data sources and sinks. A source or sink is a resource of some sort that you know how to open a new stream to, such as a `File` or `URL`. Sources are readable, while sinks are writable. Additionally, sources and sinks are broken down according to whether you are dealing with `byte` or `char` data.
 
-| | **Bytes** | **Chars** |
-|:|:----------|:----------|
+|   | **Bytes** | **Chars** |
+|:--|:----------|:----------|
 | **Reading** | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html'><code>ByteSource</code></a> | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html'><code>CharSource</code></a> |
 | **Writing** | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSink.html'><code>ByteSink</code></a> | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html'><code>CharSink</code></a> |
 
@@ -71,11 +71,11 @@ These methods are all named:
 | N/A              | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#readLines()'><code>ImmutableList&lt;String&gt; readLines()</code></a> |
 | N/A              | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#readFirstLine()'><code>String readFirstLine()</code></a> |
 | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo(com.google.common.io.ByteSink)'><code>long copyTo(ByteSink)</code></a> | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo(com.google.common.io.CharSink)'><code>long copyTo(CharSink)</code></a> |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo(java.io.OutputStream)'><code>long copyTo(OutputStream)</code></a> | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo(java.lang.Appendable)'><code>long copyTo(Appendable)</code> <br>
-<tr><td> <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#size()'><code>long size()</code><a /> (in bytes) </td><td> N/A              </td></tr>
-<tr><td> <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#isEmpty()'><code>boolean isEmpty()</code></a> </td><td> <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#isEmpty()'><code>boolean isEmpty()</code></a> </td></tr>
-<tr><td> <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#contentEquals(com.google.common.io.ByteSource)'><code>boolean contentEquals(ByteSource)</code></a> </td><td> N/A              </td></tr>
-<tr><td> <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#hash(com.google.common.hash.HashFunction)'><code>HashCode hash(HashFunction)</code></a> </td><td> N/A              </td></tr></tbody></table>
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo(java.io.OutputStream)'><code>long copyTo(OutputStream)</code></a> | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo(java.lang.Appendable)'><code>long copyTo(Appendable)</code> |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#size()'><code>long size()</code></a> (in bytes) | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#length--'><code>long length()</code></a> (in chars) |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#isEmpty()'><code>boolean isEmpty()</code></a> | <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#isEmpty()'><code>boolean isEmpty()</code></a> |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#contentEquals(com.google.common.io.ByteSource)'><code>boolean contentEquals(ByteSource)</code></a> | N/A |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#hash(com.google.common.hash.HashFunction)'><code>HashCode hash(HashFunction)</code></a> | N/A |
 
 #### Sink operations
 
