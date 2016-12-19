@@ -136,11 +136,12 @@ The biggest concern here is that too many operations become expensive, linear-ti
 Almost all the cases we've encountered for this in reality would really have been better off with an immutable collection; they never actually changed the collection.
 
 For the remaining cases, using a copy factory wrapped around `Arrays.asList` is a perfectly good one-line workaround.  Alternatively, you _are_ building a _mutable_ collection, so you can afford to use e.g. <a href='http://docs.oracle.com/javase/7/docs/api/java/util/Collections.html#addAll(java.util.Collection, T...)'><code>Collections.addAll(Collection&lt;E&gt;, E...)</code></a>.
-### create a map from an `Iterable<Pair>`, `Iterable<Map.Entry>`, `Object[]` (alternating keys and values), or from `List<K>` + `List<V>`
+
+### create a map from an `Iterable<Pair>`, `Object[]` (alternating keys and values), or from `List<K>` + `List<V>`
 
 TODO(kevinb): fill in
 
-Note that we may still add [`ImmutableMap.copyOf(Iterable<Entry>)`](https://github.com/google/guava/issues/320).
+Note that we have added [`ImmutableMap.copyOf(Iterable<Entry>)`](https://github.com/google/guava/issues/320).
 
 ### `Lists.equalIgnoringOrder(list1, list2)`
 As Kevin stated on StackOverflow, "the fact that you want to do this in the first place is a strong signal that you want one or both of these collections to be represented as Multisets in the first place. They cannot really logically be Lists if you don't care about their order. If you do represent both as Multisets, then guess what? You've got your single-method-call solution!"
