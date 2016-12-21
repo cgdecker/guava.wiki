@@ -25,7 +25,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ## API Changes
 
-[Full JDiff Report](http://google.github.io/guava/releases/21.0-rc1/api/diffs/) of changes since release 19.0.
+[Full JDiff Report](http://google.github.io/guava/releases/21.0-rc1/api/diffs/) of changes since release 20.0.
 
 ### Significant API additions and changes
 
