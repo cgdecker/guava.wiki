@@ -39,6 +39,10 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 - `Optional`: added `toJavaUtil` and `fromJavaUtil` methods for easy conversion between Guava's `Optional` and `java.util.Optional`.
 - `Objects`: removed deprecated `firstNonNull` and `toStringHelper` methods (both found on `MoreObjects` since Guava 18.0).
 
+### common.cache
+
+New default methods on `ConcurrentMap` that were added in Java 8 are now implemented and safe to use for `Cache.asMap()` views.
+
 ### common.collect
 
 Many APIs in collect now have better implementations of many of the `default` methods added to `Collection` and `Map` types in Java 8.
