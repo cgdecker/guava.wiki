@@ -6,7 +6,7 @@
   * [Google Web Toolkit](https://github.com/gwtproject/gwt) - we support it
   * [ICU4J](http://site.icu-project.org/) - unless all your users live in the same place
   * [Joda-Time](http://www.joda.org/joda-time/) - do not use JDK date/time libraries (unless they're the new ones in JDK8)!
-  * [JUNG](http://jung.sourceforge.net/) - graphs done right
+  * [JUNG](http://jrtom.github.io/jung/) - graphs done right
   * [MOE](https://github.com/google/MOE) - this is how we keep our internal and external codebases in sync
   * [Mockito](https://github.com/mockito/mockito) - Googlers' favorite mocking framework
   * [ProGuard](http://proguard.sourceforge.net/) - shrinker/bundler/obfuscator/optimizer
