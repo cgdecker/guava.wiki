@@ -20,8 +20,12 @@
 | [[18.0|Release18]] | 2014-08-25 | [javadoc](http://google.github.io/guava/releases/18.0/api/docs/) | [API changes](http://google.github.io/guava/releases/18.0/api/diffs/) |
 | [[19.0|Release19]] | 2015-12-09 | [javadoc](http://google.github.io/guava/releases/19.0/api/docs/) | [API changes](http://google.github.io/guava/releases/19.0/api/diffs/) |
 | [[20.0|Release20]] | 2016-10-28 | [javadoc](http://google.github.io/guava/releases/20.0/api/docs/) | [API changes](http://google.github.io/guava/releases/20.0/api/diffs/) |
-| [[21.0|Release21]] | 2016-12-19 (rc1) | [javadoc](http://google.github.io/guava/releases/21.0-rc1/api/docs/) | [API changes](http://google.github.io/guava/releases/21.0-rc1/api/diffs/) |
+| [[21.0|Release21]] | 2017-01-12 | [javadoc](http://google.github.io/guava/releases/21.0/api/docs/) | [API changes](http://google.github.io/guava/releases/21.0/api/diffs/) |
 
 % did not include Google Collections, which existed separately at that time
 
-Note: Releases 1.0 through 11.0 require JDK 1.5 or newer. Releases 12.0 through 20.0 require JDK 1.6 or newer. Release 21.0 is expected to require JDK 1.8 or newer.
+Note:
+
+* Release 21.0 requires JDK 1.8 or newer.
+* Releases 12.0 through 20.0 require JDK 1.6 or newer.
+* Releases 1.0 through 11.0 require JDK 1.5 or newer.
