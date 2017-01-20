@@ -149,7 +149,7 @@ One common use of `Throwables.propagate` was to unwrap `ExecutionException`:
       throw Throwables.propagate(e.getCause());
     }
 
-This can produce confusing stack traces. Suppose that one request triggers a cache load, and another request reuses it. When the cache load fails, the second request fails with a stack trace from the first.
+This can produce confusing stack traces. Suppose that one request triggers a cache load, and another request reuses it. If the cache load fails with an unchecked exception, the second request fails with a stack trace from the first.
 
 Of course this is not specific to `propagate`, but `propagate` makes it easy. We encourage such users to migrate to [`Futures.getUnchecked`](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#getUnchecked-java.util.concurrent.Future-) and [`LoadingCache.getUnchecked`](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html#getUnchecked-K-), which are designed for exactly this purpose.
 
