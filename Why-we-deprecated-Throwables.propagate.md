@@ -47,7 +47,7 @@ We found that 75% of `propagate` calls passed an argument that was already known
 
 That's not the end of the world, but it means that a majority of calls have no positive value.
 
-Additionally, many of the remaining 25% can get by with `throw new RuntimeException(e)`, too. The downside: If `e` is a `RuntimeException`, the call will unnecessarily wrap it. But if it's acceptable to wrap a checked exception into a generic `RuntimeException`, then it is likely acceptable to do the same for an unchecked exception. (The main case in which this would be undesirable is if there are many nested levels of code that catch `Exception` and `propagate` the result.) So some of the remaining 25% of users are getting minimal value, too.
+Additionally, many of the remaining 25% can get by with `throw new RuntimeException(e)`, too. The downside: If `e` is a `RuntimeException`, the call will unnecessarily wrap it. But if it's acceptable to wrap a checked exception into a generic `RuntimeException`, then it is likely acceptable to do the same for an unchecked exception. (The main case in which wrapping would be undesirable is if there are many nested levels of code that catch `Exception` and `propagate` the result.) So some of the remaining 25% of users are getting minimal value, too.
 
 And the second example above hints at how the value becomes negative:
 
@@ -100,7 +100,7 @@ During our internal migration, we came across code like this. Both the reviewer 
         }
       }
 
-The refactoring changed the `propagate` call to `throw e`. This looked like a bug to us: The `catch` block catches `InterruptedException`, a checked exception. But we were wrong: `propagate` uses `e`, a parameter from a different `catch` block, not `ie`, the `InterruptedException`.
+The refactoring changed the `propagate` call to `throw e`. This looked like a bug to us: The `catch` block catches `InterruptedException`, a checked exception, so we should be wrapping it. But we were wrong: `propagate` uses `e`, a parameter from a different `catch` block, not `ie`, the `InterruptedException`.
 
 As usual with confusing code, we can place blame on more than one cause -- including on *us*, as the code looks obvious to me 4 years later (though that might be because I've simplified the code above). But this kind of confusion is inevitable when we write `Throwables.propagate(e)` instead of `e` thousands of times.
 
