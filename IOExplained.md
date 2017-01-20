@@ -161,8 +161,9 @@ Resources.asByteSource(url).copyTo(Files.asByteSink(file));
 In addition to methods for creating file sources and sinks, the `Files` class
 contains a number of convenience methods that you might be interested in.
 
-| [`createParentDirs(File)`]          | Creates necessary but nonexistent parent directories of the file. |
+| Method                              | Description                                                       |
 | :---------------------------------- | :---------------------------------------------------------------- |
+| [`createParentDirs(File)`]          | Creates necessary but nonexistent parent directories of the file. |
 | [`getFileExtension(String)`]        | Gets the file extension of the file described by the path.        |
 | [`getNameWithoutExtension(String)`] | Gets the name of the file with its extension removed              |
 | [`simplifyPath(String)`]            | Cleans up the path. Not always consistent with your filesystem; test carefully! |
