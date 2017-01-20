@@ -155,7 +155,7 @@ Of course this is not specific to `propagate`, but `propagate` makes it easy. We
 
 (We've found that `propagate` callers often demonstrate a need for higher-level libraries like this. Another example is [`Uninterruptibles`](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Uninterruptibles.html).)
 
-### Less necessary with multicatch
+### multicatch is now available, and it's safer
 
 Sometimes people used `propagate` to avoid code duplication. They'd change this...
 
