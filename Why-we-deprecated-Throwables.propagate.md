@@ -7,7 +7,7 @@ When we deprecate a method, the replacement is often an equivalent method with a
 
 Inlining that would be fine if `propagate` were rarely used, but it's not. Internal to Google, for example, it had over 10,000 callers.
 
-Even if the method is only slightly useful, it is used often enough for that to add up. So why did we delete it? We found that its average utility in practice was actually slightly *negative* -- and it's used often enough for that to add up.
+Even if the method is only slightly useful, it is used often enough for that to add up. So why did we deprecate it? We found that its average utility in practice was actually slightly *negative* -- and it's used often enough for that to add up.
 
 ## Negatives
 
