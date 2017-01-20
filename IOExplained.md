@@ -25,14 +25,6 @@ Some of the methods provided by these classes include:
 | [`void skipFully(InputStream, long)`]               | [`void skipFully(Reader, long)`]       |
 | [`OutputStream nullOutputStream()`]                 | [`Writer nullWriter()`]                |
 
-##### A note on `InputSupplier` and `OutputSupplier`
-
-Many of the methods in `ByteStreams`, `CharStreams` and other classes in the
-`common.io` package still use the `InputSupplier` and `OutputSupplier`
-interfaces. These interfaces and the methods that use them are deprecated: they
-are being replaced by the source and sink types described below and will
-eventually be removed.
-
 ## Sources and sinks
 
 It's common to create I/O utility methods that help you to avoid dealing with
