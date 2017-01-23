@@ -188,6 +188,14 @@ Nowdays, they can use multicatch and plain `throw`:
 
 This has the advantage that you can't [accidentally catch other kinds of exceptions](https://github.com/google/guava/commit/287bc67cac97052b13cbbc0358aed8054b14bd4a), as you could with `catch (Throwable e)`+`propagate`.
 
+### Confusion about the return type
+
+Since `propagate` is declared to return `RuntimeException`, a few people assumed that it did. We found code like this...
+
+    logAndRethrow(Throwables.propagate(e))
+
+...which will never call `logAndRethrow`.
+
 ### Encourages "not caring about failures"
 
 This point is both squishy and controversial. But it became clear that `propagate` had become something that many people do without thinking about it. That works out OK for many users, but it's not something we like to encourage with a library as widely used as Guava.
