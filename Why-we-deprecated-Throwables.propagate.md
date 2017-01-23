@@ -45,6 +45,8 @@ We found that 75% of `propagate` calls passed an argument that was already known
       throw e;
     }
 
+...and which, in this particular case, we can simplify further. (See the next section.)
+
 That's not the end of the world, but it means that a majority of calls have no positive value.
 
 Additionally, many of the remaining 25% can get by with `throw new RuntimeException(e)`, too. The downside: If `e` is a `RuntimeException`, the call will unnecessarily wrap it. But if it's acceptable to wrap a checked exception into a generic `RuntimeException`, then it is likely acceptable to do the same for an unchecked exception. (The main case in which wrapping would be undesirable is if there are many nested levels of code that catch `Exception` and `propagate` the result.) So some of the remaining 25% of users are getting minimal value, too.
