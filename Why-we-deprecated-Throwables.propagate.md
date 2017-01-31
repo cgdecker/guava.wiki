@@ -198,6 +198,8 @@ Since `propagate` is declared to return `RuntimeException`, a few people assumed
 
 ...which will never call `logAndRethrow`.
 
+More commonly (but still in only ~1% of callers), we saw people define helper methods that called `Throwables.propagate` and, like it, declared a return value of `RuntimeException`. This pattern was questionable enough with `Throwables.propagate` itself: Even though the method is well known, at least a few users were confused, as noted above in this section. It's even more dangerous with the less known, undocumented, poorly named helper methods we saw, like `logAndReturn`.
+
 ### Encourages "not caring about failures"
 
 This point is both squishy and controversial. But it became clear that `propagate` had become something that many people do without thinking about it. That works out OK for many users, but it's not something we like to encourage with a library as widely used as Guava.
