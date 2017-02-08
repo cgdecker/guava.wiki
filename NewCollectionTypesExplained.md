@@ -44,12 +44,12 @@ Notably, `Multiset` is fully consistent with the contract of the Collection inte
 
 | Method | Description |
 |:-------|:------------|
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#count(java.lang.Object)'><code>count(E)</code></a> | Count the number of occurrences of an element that have been added to this multiset. |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#elementSet()'><code>elementSet()</code></a> | View the distinct elements of a `Multiset<E>` as a `Set<E>`. |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#entrySet()'><code>entrySet()</code></a> | Similar to `Map.entrySet()`, returns a `Set<Multiset.Entry<E>>`, containing entries supporting `getElement()` and `getCount()`. |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#add(java.lang.Object,int)'><code>add(E, int)</code></a> | Adds the specified number of occurrences of the specified element. |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#remove(java.lang.Object, int)'><code>remove(E, int)</code></a> | Removes the specified number of occurrences of the specified element. |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#setCount(E, int)'><code>setCount(E, int)</code></a> | Sets the occurrence count of the specified element to the specified nonnegative value. |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#count-java.lang.Object-'><code>count(E)</code></a> | Count the number of occurrences of an element that have been added to this multiset. |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#elementSet--'><code>elementSet()</code></a> | View the distinct elements of a `Multiset<E>` as a `Set<E>`. |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#entrySet--'><code>entrySet()</code></a> | Similar to `Map.entrySet()`, returns a `Set<Multiset.Entry<E>>`, containing entries supporting `getElement()` and `getCount()`. |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#add-E-int-'><code>add(E, int)</code></a> | Adds the specified number of occurrences of the specified element. |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#remove-java.lang.Object-int-'><code>remove(E, int)</code></a> | Removes the specified number of occurrences of the specified element. |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#setCount-E-int-'><code>setCount(E, int)</code></a> | Sets the occurrence count of the specified element to the specified nonnegative value. |
 | `size()` | Returns the total number of occurrences of all elements in the `Multiset`. |
 
 ## Multiset Is Not A Map
@@ -102,7 +102,7 @@ You rarely use the `Multimap` interface directly, however; more often you'll use
 
 ## Modifying
 
-<a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#get(K)'><code>Multimap.get(key)</code></a> returns a _view_ of the values associated with the specified key, even if there are none currently.  For a `ListMultimap`, it returns a `List`, for a `SetMultimap`, it returns a `Set`.
+<a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#get-K-'><code>Multimap.get(key)</code></a> returns a _view_ of the values associated with the specified key, even if there are none currently.  For a `ListMultimap`, it returns a `List`, for a `SetMultimap`, it returns a `Set`.
 
 Modifications write through to the underlying `Multimap`.  For example,
 ```
@@ -117,26 +117,26 @@ Other ways of modifying the multimap (more directly) include:
 
 | Signature | Description | Equivalent |
 |:----------|:------------|:-----------|
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#put(K, V)'><code>put(K, V)</code></a> | Adds an association from the key to the value  | `multimap.get(key).add(value)` |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#putAll(K, java.lang.Iterable)'><code>putAll(K, Iterable&lt;V&gt;)</code></a> | Adds associations from the key to each of the values in turn | `Iterables.addAll(multimap.get(key), values)` |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#remove(java.lang.Object, java.lang.Object)'><code>remove(K, V)</code></a> | Removes one association from `key` to `value` and returns `true` if the multimap changed.  | `multimap.get(key).remove(value)` |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#removeAll(java.lang.Object)'><code>removeAll(K)</code></a> | Removes and returns all the values associated with the specified key.  The returned collection may or may not be modifiable, but modifying it will not affect the multimap.  (Returns the appropriate collection type.)  | `multimap.get(key).clear()` |
-| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#replaceValues(K, java.lang.Iterable)'><code>replaceValues(K, Iterable&lt;V&gt;)</code></a> | Clears all the values associated with `key` and sets `key` to be associated with each of `values`.  Returns the values that were previously associated with the key. | `multimap.get(key).clear(); Iterables.addAll(multimap.get(key), values)` |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#put-K-V-'><code>put(K, V)</code></a> | Adds an association from the key to the value  | `multimap.get(key).add(value)` |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#putAll-K-java.lang.Iterable-'><code>putAll(K, Iterable&lt;V&gt;)</code></a> | Adds associations from the key to each of the values in turn | `Iterables.addAll(multimap.get(key), values)` |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#remove-java.lang.Object-java.lang.Object-'><code>remove(K, V)</code></a> | Removes one association from `key` to `value` and returns `true` if the multimap changed.  | `multimap.get(key).remove(value)` |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#removeAll-java.lang.Object-'><code>removeAll(K)</code></a> | Removes and returns all the values associated with the specified key.  The returned collection may or may not be modifiable, but modifying it will not affect the multimap.  (Returns the appropriate collection type.)  | `multimap.get(key).clear()` |
+| <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#replaceValues-K-java.lang.Iterable-'><code>replaceValues(K, Iterable&lt;V&gt;)</code></a> | Clears all the values associated with `key` and sets `key` to be associated with each of `values`.  Returns the values that were previously associated with the key. | `multimap.get(key).clear(); Iterables.addAll(multimap.get(key), values)` |
 
 ## Views
 
 `Multimap` also supports a number of powerful views.
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#asMap()'><code>asMap</code></a> views any `Multimap<K, V>` as a `Map<K, Collection<V>>`.  The returned map supports `remove`, and changes to the returned collections write through, but the map does not support `put` or `putAll`.  Critically, you can use `asMap().get(key)` when you want `null` on absent keys rather than a fresh, writable empty collection.  (You can and should cast `asMap().get(key)` to the appropriate collection type -- a `Set` for a `SetMultimap`, a `List` for a `ListMultimap` -- but the type system does not allow `ListMultimap` to return `Map<K, List<V>>` here.)
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#entries()'><code>entries</code></a> views the `Collection<Map.Entry<K, V>>` of all entries in the `Multimap`.  (For a `SetMultimap`, this is a `Set`.)
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keySet()'><code>keySet</code></a> views the distinct keys in the `Multimap` as a `Set`.
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keys()'><code>keys</code></a> views the keys of the `Multimap` as a `Multiset`, with multiplicity equal to the number of values associated to that key.  Elements can be removed from the `Multiset`, but not added; changes will write through.
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#values()'><code>values()</code></a> views the all the values in the `Multimap` as a "flattened" `Collection<V>`, all as one collection.  This is similar to `Iterables.concat(multimap.asMap().values())`, but returns a full `Collection` instead.
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#asMap--'><code>asMap</code></a> views any `Multimap<K, V>` as a `Map<K, Collection<V>>`.  The returned map supports `remove`, and changes to the returned collections write through, but the map does not support `put` or `putAll`.  Critically, you can use `asMap().get(key)` when you want `null` on absent keys rather than a fresh, writable empty collection.  (You can and should cast `asMap().get(key)` to the appropriate collection type -- a `Set` for a `SetMultimap`, a `List` for a `ListMultimap` -- but the type system does not allow `ListMultimap` to return `Map<K, List<V>>` here.)
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#entries--'><code>entries</code></a> views the `Collection<Map.Entry<K, V>>` of all entries in the `Multimap`.  (For a `SetMultimap`, this is a `Set`.)
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keySet--'><code>keySet</code></a> views the distinct keys in the `Multimap` as a `Set`.
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keys--'><code>keys</code></a> views the keys of the `Multimap` as a `Multiset`, with multiplicity equal to the number of values associated to that key.  Elements can be removed from the `Multiset`, but not added; changes will write through.
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#values--'><code>values()</code></a> views the all the values in the `Multimap` as a "flattened" `Collection<V>`, all as one collection.  This is similar to `Iterables.concat(multimap.asMap().values())`, but returns a full `Collection` instead.
 
 ## Multimap Is Not A Map
 A `Multimap<K, V>` is _not_ a `Map<K, Collection<V>>`, though such a map might be used in a `Multimap` implementation.  Notable differences include:
 
   * `Multimap.get(key)` always returns a non-null, possibly empty collection.  This doesn't imply that the multimap spends any memory associated with the key, but instead, the returned collection is a view that allows you to add associations with the key if you like.
-  * If you prefer the more `Map`-like behavior of returning `null` for keys that aren't in the multimap, use the `asMap()` view to get a `Map<K, Collection<V>>`.  (Or, to get a `Map<K, `**`List`**`<V>>` from a `ListMultimap`, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#asMap%28com.google.common.collect.ListMultimap%29'>the static <code>Multimaps.asMap()</code> method</a>. Similar methods exist for `SetMultimap` and `SortedSetMultimap`.)
+  * If you prefer the more `Map`-like behavior of returning `null` for keys that aren't in the multimap, use the `asMap()` view to get a `Map<K, Collection<V>>`.  (Or, to get a `Map<K, `**`List`**`<V>>` from a `ListMultimap`, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#asMap-com.google.common.collect.ListMultimap-'>the static <code>Multimaps.asMap()</code> method</a>. Similar methods exist for `SetMultimap` and `SortedSetMultimap`.)
   * `Multimap.containsKey(key)` is true if and only if there are any elements associated with the specified key.  In particular, if a key `k` was previously associated with one or more values which have since been removed from the multimap, `Multimap.containsKey(k)` will return false.
   * `Multimap.entries()` returns all entries for all keys in the `Multimap`.  If you want all key-collection entries, use `asMap().entrySet()`.
   * `Multimap.size()` returns the number of entries in the entire multimap, not the number of distinct keys.  Use `Multimap.keySet().size()` instead to get the number of distinct keys.
@@ -162,7 +162,7 @@ Each of these implementations, except the immutable ones, support null keys and 
 
 Be aware that not all implementations are actually implemented as a `Map<K, Collection<V>>` with the listed implementations!  (In particular, several `Multimap` implementations use custom hash tables to minimize overhead.)
 
-If you need more customization, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newMultimap(java.util.Map,%20com.google.common.base.Supplier)'><code>Multimaps.newMultimap(Map, Supplier&lt;Collection&gt;)</code></a> or the <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newListMultimap(java.util.Map, com.google.common.base.Supplier)'>list</a> and <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newSetMultimap(java.util.Map, com.google.common.base.Supplier)'>set</a> versions to use a custom collection, list, or set implementation to back your multimap.
+If you need more customization, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newMultimap-java.util.Map-com.google.common.base.Supplier-'><code>Multimaps.newMultimap(Map, Supplier&lt;Collection&gt;)</code></a> or the <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newListMultimap-java.util.Map-com.google.common.base.Supplier-'>list</a> and <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newSetMultimap-java.util.Map-com.google.common.base.Supplier-'>set</a> versions to use a custom collection, list, or set implementation to back your multimap.
 
 # BiMap
 The traditional way to map values back to keys is to maintain two separate maps and keep them both in sync, but this is bug-prone and can get extremely confusing when a value is already present in the map.  For example:
@@ -179,10 +179,10 @@ idToName.put(42, "Bob");
 
 A <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html'><code>BiMap&lt;K, V&gt;</code></a> is a `Map<K, V>` that
 
-  * allows you to view the "inverse" `BiMap<V, K>` with <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#inverse()'><code>inverse()</code></a>
-  * ensures that values are unique, making <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#values()'><code>values()</code></a> a `Set`
+  * allows you to view the "inverse" `BiMap<V, K>` with <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#inverse--'><code>inverse()</code></a>
+  * ensures that values are unique, making <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#values--'><code>values()</code></a> a `Set`
 
-`BiMap.put(key, value)` will throw an `IllegalArgumentException` if you attempt to map a key to an already-present value.  If you wish to delete any preexisting entry with the specified value, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#forcePut(java.lang.Object,java.lang.Object)'><code>BiMap.forcePut(key, value)</code></a> instead.
+`BiMap.put(key, value)` will throw an `IllegalArgumentException` if you attempt to map a key to an already-present value.  If you wish to delete any preexisting entry with the specified value, use <a href='http://google.github.io/guava/releashttp://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#forcePut-K-V-'><code>BiMap.forcePut(key, value)</code></a> instead.
 
 ```
 BiMap<String, Integer> userId = HashBiMap.create();
@@ -214,10 +214,10 @@ records.column("Doe"); // returns a Map mapping someBirthday to recordB, otherBi
 ```
 
 Typically, when you are trying to index on more than one key at a time, you will wind up with something like `Map<FirstName, Map<LastName, Person>>`, which is ugly and awkward to use.  Guava provides a new collection type, <a href="http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html"><code>Table</code></a>, which supports this use case for any "row" type and "column" type.  `Table` supports a number of views to let you use the data from any angle, including
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowMap()'><code>rowMap()</code></a>, which views a `Table<R, C, V>` as a `Map<R, Map<C, V>>`.  Similarly, <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowKeySet()'><code>rowKeySet()</code></a> returns a `Set<R>`.
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#row(R)'><code>row(r)</code></a> returns a non-null `Map<C, V>`.  Writes to the `Map` will write through to the underlying `Table`.
-  * Analogous column methods are provided: <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnMap()'><code>columnMap()</code></a>, <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnKeySet()'><code>columnKeySet()</code></a>, and <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#column(C)'><code>column(c)</code></a>.  (Column-based access is somewhat less efficient than row-based access.)
-  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#cellSet()'><code>cellSet()</code></a> returns a view of the `Table` as a set of <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.Cell.html'><code>Table.Cell&lt;R, C, V&gt;</code></a>.  `Cell` is much like `Map.Entry`, but distinguishes the row and column keys.
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowMap--'><code>rowMap()</code></a>, which views a `Table<R, C, V>` as a `Map<R, Map<C, V>>`.  Similarly, <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowKeySet--'><code>rowKeySet()</code></a> returns a `Set<R>`.
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#row-R-'><code>row(r)</code></a> returns a non-null `Map<C, V>`.  Writes to the `Map` will write through to the underlying `Table`.
+  * Analogous column methods are provided: <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnMap--'><code>columnMap()</code></a>, <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnKeySet--'><code>columnKeySet()</code></a>, and <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#column-C-'><code>column(c)</code></a>.  (Column-based access is somewhat less efficient than row-based access.)
+  * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#cellSet--'><code>cellSet()</code></a> returns a view of the `Table` as a set of <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.Cell.html'><code>Table.Cell&lt;R, C, V&gt;</code></a>.  `Cell` is much like `Map.Entry`, but distinguishes the row and column keys.
 
 Several `Table` implementations are provided, including:
   * <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/HashBasedTable.html'><code>HashBasedTable</code></a>, which is essentially backed by a `HashMap<R, HashMap<C, V>>` (as of Guava 20.0, it is backed by a `LinkedHashMap<R, LinkedHashMap<C, V>>`).
@@ -228,7 +228,7 @@ Several `Table` implementations are provided, including:
 # ClassToInstanceMap
 Sometimes, your map keys aren't all of the same type: they _are_ types, and you want to map them to values of that type.  Guava provides [ClassToInstanceMap](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html) for this purpose.
 
-In addition to extending the `Map` interface, `ClassToInstanceMap` provides the methods [T getInstance(Class&lt;T&gt;)](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#getInstance(java.lang.Class)) and [T putInstance(Class&lt;T&gt;, T)](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#putInstance(java.lang.Class,java.lang.Object)), which eliminate the need for unpleasant casting while enforcing type safety.
+In addition to extending the `Map` interface, `ClassToInstanceMap` provides the methods [T getInstance(Class&lt;T&gt;)](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#getInstance-java.lang.Class-) and [T putInstance(Class&lt;T&gt;, T)](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#putInstance-java.lang.Class-T-), which eliminate the need for unpleasant casting while enforcing type safety.
 
 `ClassToInstanceMap` has a single type parameter, typically named `B`, representing the upper bound on the types managed by the map.  For example:
 
@@ -255,7 +255,7 @@ A `RangeSet` describes a set of _disconnected, nonempty_ ranges.  When adding a 
    rangeSet.remove(Range.open(5, 10)); // splits [1, 10]; {[1, 5], [10, 10], [11, 20)}
 ```
 
-Note that to merge ranges like `Range.closed(1, 10)` and `Range.closedOpen(11, 15)`, you must first preprocess ranges with <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Range.html#canonical(com.google.common.collect.DiscreteDomain)'><code>Range.canonical(DiscreteDomain)</code></a>, e.g. with `DiscreteDomain.integers()`.
+Note that to merge ranges like `Range.closed(1, 10)` and `Range.closedOpen(11, 15)`, you must first preprocess ranges with <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Range.html#canonical-com.google.common.collect.DiscreteDomain-'><code>Range.canonical(DiscreteDomain)</code></a>, e.g. with `DiscreteDomain.integers()`.
 
 **NOTE**: `RangeSet` is not supported under GWT, nor in the JDK 1.5 backport; `RangeSet` requires full use of the `NavigableMap` features in JDK 1.6.
 
