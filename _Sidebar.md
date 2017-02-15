@@ -86,6 +86,7 @@
     * [[Splitter|StringsExplained#splitter]]
     * [[CharMatcher|StringsExplained#charmatcher]]
     * [[Charsets|StringsExplained#charsets]]
+    * [[CaseFormat|StringsExplained#caseformat]]
   * Networking
     * [[InternetDomainName|InternetDomainNameExplained]]
   * [[Primitives|PrimitivesExplained]]
