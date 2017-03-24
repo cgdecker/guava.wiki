@@ -67,7 +67,7 @@ This is especially relevant when you're **returning** values that may or may not
 
 ## Convenience methods
 
-Whenever you want a `null` value to be replaced with some default value instead, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Objects.html#firstNonNull(T, T)'><code>Objects.firstNonNull(T, T)</code></a>.  As the method name suggests, if both of the inputs are null, it fails fast with a `NullPointerException`.  If you are using an `Optional`, there are better alternatives -- e.g. `first.or(second)`.
+Whenever you want a `null` value to be replaced with some default value instead, use <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#firstNonNull-T-T-'><code>MoreObjects.firstNonNull(T, T)</code></a>.  As the method name suggests, if both of the inputs are null, it fails fast with a `NullPointerException`.  If you are using an `Optional`, there are better alternatives -- e.g. `first.or(second)`.
 
 A couple of methods dealing with possibly-null `String` values are provided in `Strings`.  Specifically, we provide the aptly named:
 
