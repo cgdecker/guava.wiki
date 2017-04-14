@@ -1,8 +1,8 @@
 # Android
 
-Mainline Guava has targeted Java 6 since v12.0 (to support `NavigableSet` and other new APIs). Guava users who target Java 5 should use <a href='http://mvnrepository.com/artifact/com.google.guava/guava-jdk5'>the guava_jdk5 backport</a>. This includes users who target Android Froyo and earlier.
+Starting with v21.0, Guava requires JDK 8. Guava users who need JDK 6 or Android support should use v20.0 for now. Starting with the upcoming 22.0 release, Guava will also contain an Android/JDK-7 flavor.
 
-(Android programmers concerned with Guava's large JAR size are advised to [[use ProGuard|UsingProGuardWithGuava]] to get only the parts of Guava they need.  Guava is one of the [most common](http://www.appbrain.com/stats/libraries/details/guava/google-guava) dependencies for Android applications.)
+It's especially important when using Guava in Android applications to [[use ProGuard|UsingProGuardWithGuava]] to strip out the parts of Guava that aren't used. Guava is one of the [most common](http://www.appbrain.com/stats/libraries/details/guava/google-guava) dependencies for Android applications.
 
 # GWT
 
