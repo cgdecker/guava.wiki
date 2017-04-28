@@ -1,12 +1,18 @@
 # Android
 
-Starting with v21.0, Guava requires JDK 8. Guava users who need JDK 6 or Android support should use v20.0 for now. Starting with the upcoming 22.0 release, Guava will also contain an Android/JDK-7 flavor.
+Starting with v21.0, Guava requires JDK 8. Starting with v22.0, Guava has an Android flavor as well, which you can use by appending `-android` to the version string when [building][UseGuavaInYourBuild].
 
 It's especially important when using Guava in Android applications to [[use ProGuard|UsingProGuardWithGuava]] to strip out the parts of Guava that aren't used. Guava is one of the [most common](http://www.appbrain.com/stats/libraries/details/guava/google-guava) dependencies for Android applications.
 
+# Older JDKs
+
+For the medium-term future, Guava users who need to compile with JDK 7 on the server can use the Android flavor, which has no Android-specific dependencies. At some point in the future, when Android diverges sufficiently from JDK 7, Guava may stop providing a JDK 7-compatible flavor, at which time those users will have to stay with the latest prior version.
+
+Guava users who need to compile with JDK 6 will have to stay on v20.0.
+
 # GWT
 
-Much of Guava is compatible with Google Web Toolkit (GWT), though we do not currently optimize code specifically for GWT.  Guava APIs compatible  with GWT are marked with the annotation `@GwtCompatible`.
+Much of Guava is compatible with Google Web Toolkit (GWT), though we do not currently optimize code specifically for GWT.  Guava APIs compatible with GWT are marked with the annotation `@GwtCompatible`.
 
 # Basics
 
