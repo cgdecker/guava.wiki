@@ -1,5 +1,7 @@
 Developers may use several different kinds of build system to compile/package their code.  Guava can be used with any of them.  For any code snippet below, please substitute the version given with the version of Guava you wish to use.
 
+If you are building for Android, append `-android` to the version string.
+
 # Maven
 
 [Apache Maven](http://maven.apache.org) is a system for building projects and source code into deployment binaries, executing tests, and other software assembly lifecycle actions.  It supports managed dependencies from central and private repositories.  Guava is deployed to the common maven repositories, so to use it, you need only add the following snippet to the `<dependencies />` section of the project's pom.xml file.
@@ -8,7 +10,7 @@ Developers may use several different kinds of build system to compile/package th
 <dependency>
     <groupId>com.google.guava</groupId>
     <artifactId>guava</artifactId>
-    <version>19.0</version>
+    <version>22.0</version> <!-- or 22.0-android for the Android flavor -->
 </dependency>
 ```
 
@@ -30,7 +32,7 @@ Then one can add the guava dependency in the dependencies section like so:
 
 ```
 dependencies {
-  compile group: 'com.google.guava', name: 'guava', version: '19.0'
+  compile group: 'com.google.guava', name: 'guava', version: '22.0' # or 22.0-android for the Android flavor
 }
 ```
 
@@ -43,7 +45,7 @@ Scala note: The Scala compiler, unlike the Java compiler, <a href='https://issue
 [Ivy](http://ant.apache.org/ivy/) is a dependency management system for builds.  Ivy users should add the following line to the dependencies section of the ivy.xml file for any module that depends on Guava:
 
 ```
-<dependency org="com.google.guava" name="guava" rev="19.0" />
+<dependency org="com.google.guava" name="guava" rev="22.0" /> <!-- or rev="22.0-android" for the Android flavor -->
 ```
 
 and make sure that the "public" resolver is used.
@@ -57,7 +59,7 @@ Scala note: The Scala compiler, unlike the Java compiler, <a href='https://issue
 With [Buildr](http://buildr.apache.org), include this:
 
 ```
-compile.with 'com.google.guava:guava:jar:19.0'
+compile.with 'com.google.guava:guava:jar:22.0' # or '...:22.0-android' for the Android flavor
 ```
 
 JSR-305 note: If you are using JSR-305 annotations (Guava's only dependency) in your own code, you must declare that dependency directly.
@@ -66,8 +68,8 @@ Scala note: The Scala compiler, unlike the Java compiler, <a href='https://issue
 
 # Manual Dependencies
 
-You can also just manually download JARs for the classes, sources and javadocs. See the appropriate release page, e.g. [[Release19|Release19]].
+You can also just manually download JARs for the classes, sources and javadocs. See the appropriate release page, e.g. [[Release22|Release22]].
 
 # What about GWT?
 
-In all the examples above, leave "com.google.guava" as it is but replace the other occurrence of "guava" with "guava-gwt".
+In all the examples above, leave "com.google.guava" as it is but replace the other occurrence of "guava" with "guava-gwt". (There is no GWT artifact for the Android flavor.)
