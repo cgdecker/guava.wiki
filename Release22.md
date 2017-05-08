@@ -71,7 +71,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ### common.primitives
 
-New immutable array types! Think of these as `ImmutableList` for primitive types (but not implementing `List` directly).
+New immutable primitive array types! Think of these as `ImmutableList` for primitive types (but not implementing `List` directly).
 
 - `ImmutableIntArray` and `.Builder`
 - `ImmutableLongArray` and `.Builder`
