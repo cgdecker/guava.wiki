@@ -90,7 +90,6 @@ New immutable primitive array types! Think of these as `ImmutableList` for primi
 - `RangeMap.putCoalescing(Range<K>, V)`
 - `Streams.forEachPair(Stream, Stream, BiConsumer)`: For-each over pairs of corresponding elements from two streams.
 - `Tables.synchronizedTable(Table)`
-- 
 
 ### common.graph
 
