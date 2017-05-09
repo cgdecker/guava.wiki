@@ -87,7 +87,7 @@ New immutable primitive array types! Think of these as `ImmutableList` for primi
 - `Comparators.empties(First|Last)()`: `Comparator`s for `java.util.Optional`s
 - `Comparators.(least|greatest)(k, Comparator)`: `Collector`s for collecting the least/greatest `k` elements (according to a `Comparator`) from a `Stream` to a `List` (faster and more memory efficient than sorting and limiting the stream).
 - New `Collector`s for `Multiset`s and `Immutable(Sorted)Multiset`s that take a `ToIntFunction` to get counts for elements.
-- `RangeMap.putCoalescing(Range<K>, V)`
+- `RangeMap.putCoalescing(Range<K>, V)`: Inserts the given range and value to the map, merging it with any connected entries with equal values.
 - `Streams.forEachPair(Stream, Stream, BiConsumer)`: For-each over pairs of corresponding elements from two streams.
 - `Tables.synchronizedTable(Table)`
 
