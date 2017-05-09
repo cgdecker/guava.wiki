@@ -12,7 +12,7 @@ New in 22.0 is a version of Guava targeted at Android, differentiated by its ver
 
 While the focus of this version is on Android, it's also the version you should use if you need to target Java 7.
 
-We're using version number rather than artifact ID to differentiate so that Maven can detect both versions being in its dependency tree; having both in the dependency tree should be avoided. The intent is that the Android version always be a strict subset of what's available in the main/Java 8 version, so anything compiled against version N of the Android version will work when run against the Java 8 version. So if you're a libarary depending on Guava and want to support Android and/or Java 7 users, you should depend on the `-android` version.
+We're using version number rather than artifact ID to differentiate so that Maven can detect both versions being in its dependency tree; having both in the dependency tree should be avoided. The intent is that the Android version always be a strict subset of what's available in the main/Java 8 version, so anything compiled against version N of the Android version will work when run against the Java 8 version. So if you're a library depending on Guava and want to support Android and/or Java 7 users, you should depend on the `-android` version.
 
 ### So what's different in the Android version?
 
