@@ -1,14 +1,15 @@
 # Guava Release 22.0: Release Notes
 
+  * 22.0 was released on May 22, 2017.
   * 22.0-rc1 was released on May 2, 2017.
 
 (See [[ReleaseHistory]].)
 
 ## New: Android version
 
-The main Guava artifact (`22.0-rc1`) requires Java 8, as it has since 21.0.
+The main Guava artifact (`22.0`) requires Java 8, as it has since 21.0.
 
-New in 22.0 is a version of Guava targeted at Android, differentiated by its version number: `22.0-rc1-android`.
+New in 22.0 is a version of Guava targeted at Android, differentiated by its version number: `22.0-android`.
 
 While the focus of this version is on Android, it's also the version you should use if you need to target Java 7.
 
@@ -16,7 +17,7 @@ We're using version number rather than artifact ID to differentiate so that Mave
 
 ### So what's different in the Android version?
 
-- Primarily, Java 8-specific changes made in 21.0 are not present. Nothing extends new Java 8 types and APIs for supporting new Java 8 APIs are removed. See [the API diffs](http://google.github.io/guava/releases/22.0-rc1-android/api/androiddiffs/) between the Java 8 and Android versions for specifics.
+- Primarily, Java 8-specific changes made in 21.0 are not present. Nothing extends new Java 8 types and APIs for supporting new Java 8 APIs are removed. See [the API diffs](http://google.github.io/guava/releases/22.0-android/api/androiddiffs/) between the Java 8 and Android versions for specifics.
 - While not Java 8, the `MoreFiles` class (added in 21.0) is not present because it requires (and is only useful with) support for the `java.nio.file` APIs, which are not supported on Android.
 - Some optimizations have been made to a number of data structures (primarily our `ImmutableCollection` implementations) to make them better for use on Android: lower memory footprint and less garbage generated in their use, for example.
 
@@ -24,37 +25,37 @@ We're using version number rather than artifact ID to differentiate so that Mave
 
 Java 8:
 
-  * [guava](http://google.github.io/guava/releases/22.0-rc1/api/docs/)
-  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/22.0-rc1)
+  * [guava](http://google.github.io/guava/releases/22.0/api/docs/)
+  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/22.0)
 
 Android / Java 7:
 
-  * [guava](http://google.github.io/guava/releases/22.0-rc1-android/api/docs/)
-  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/22.0-rc1-android)
+  * [guava](http://google.github.io/guava/releases/22.0-android/api/docs/)
+  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/22.0-android)
 
 ## Using Guava in your project
 
-|                      | **Guava**                         | **Guava (Android)**                       | **Guava (GWT)**                       |
-|:---------------------|:----------------------------------|:------------------------------------------|:--------------------------------------|
-| **Maven Identifier** | [com.google.guava:guava:22.0-rc1] | [com.google.guava:guava:22.0-rc1-android] | [com.google.guava:guava-gwt:22.0-rc1] |
-| **Jar**              | [guava-22.0-rc1.jar]              | [guava-22.0-rc1-android.jar]              | [guava-gwt-22.0-rc1.jar]              |
-| **Javadoc**          | [guava-22.0-rc1-javadoc.jar]      | [guava-22.0-rc1-android-javadoc.jar]      | [guava-gwt-22.0-rc1-javadoc.jar]      |
-| **Sources**          | [guava-22.0-rc1-sources.jar]      | [guava-22.0-rc1-android-sources.jar]      | [guava-gwt-22.0-rc1-sources.jar]      |
+|                      | **Guava**                     | **Guava (Android)**                   | **Guava (GWT)**                   |
+|:---------------------|:------------------------------|:--------------------------------------|:----------------------------------|
+| **Maven Identifier** | [com.google.guava:guava:22.0] | [com.google.guava:guava:22.0-android] | [com.google.guava:guava-gwt:22.0] |
+| **Jar**              | [guava-22.0.jar]              | [guava-22.0-android.jar]              | [guava-gwt-22.0.jar]              |
+| **Javadoc**          | [guava-22.0-javadoc.jar]      | [guava-22.0-android-javadoc.jar]      | [guava-gwt-22.0-javadoc.jar]      |
+| **Sources**          | [guava-22.0-sources.jar]      | [guava-22.0-android-sources.jar]      | [guava-gwt-22.0-sources.jar]      |
 
 See [[UseGuavaInYourBuild]] for help integrating Guava into your build environment.
 
-[com.google.guava:guava:22.0-rc1]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C22.0-rc1%7Cbundle
-[com.google.guava:guava:22.0-rc1-android]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C22.0-rc1-android%7Cbundle
-[com.google.guava:guava-gwt:22.0-rc1]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava-gwt%7C22.0-rc1%7Cbundle
-[guava-22.0-rc1.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-rc1/guava-22.0-rc1.jar
-[guava-22.0-rc1-android.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-rc1-android/guava-22.0-rc1-android.jar
-[guava-gwt-22.0-rc1.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/22.0-rc1/guava-gwt-22.0-rc1.jar
-[guava-22.0-rc1-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-rc1/guava-22.0-rc1-javadoc.jar
-[guava-22.0-rc1-android-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-rc1-android/guava-22.0-rc1-android-javadoc.jar
-[guava-gwt-22.0-rc1-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/22.0-rc1/guava-gwt-22.0-rc1-javadoc.jar
-[guava-22.0-rc1-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-rc1/guava-22.0-rc1-sources.jar
-[guava-22.0-rc1-android-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-rc1-android/guava-22.0-rc1-android-sources.jar
-[guava-gwt-22.0-rc1-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/22.0-rc1/guava-gwt-22.0-rc1-sources.jar
+[com.google.guava:guava:22.0]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C22.0%7Cbundle
+[com.google.guava:guava:22.0-android]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C22.0-android%7Cbundle
+[com.google.guava:guava-gwt:22.0]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava-gwt%7C22.0%7Cbundle
+[guava-22.0.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0/guava-22.0.jar
+[guava-22.0-android.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-android/guava-22.0-android.jar
+[guava-gwt-22.0.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/22.0/guava-gwt-22.0.jar
+[guava-22.0-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0/guava-22.0-javadoc.jar
+[guava-22.0-android-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-android/guava-22.0-android-javadoc.jar
+[guava-gwt-22.0-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/22.0/guava-gwt-22.0-javadoc.jar
+[guava-22.0-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0/guava-22.0-sources.jar
+[guava-22.0-android-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/22.0-android/guava-22.0-android-sources.jar
+[guava-gwt-22.0-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/22.0/guava-gwt-22.0-sources.jar
 
 ## Issues resolved
 
@@ -62,8 +63,8 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ## API Changes
 
-- Java 8: [Full JDiff Report](http://google.github.io/guava/releases/22.0-rc1/api/diffs/) of changes since release 21.0.
-- Android: [Full JDiff Report](http://google.github.io/guava/releases/22.0-rc1-android/api/diffs/) of changes since release 20.0 (the previous release that could be used on Android).
+- Java 8: [Full JDiff Report](http://google.github.io/guava/releases/22.0/api/diffs/) of changes since release 21.0.
+- Android: [Full JDiff Report](http://google.github.io/guava/releases/22.0-android/api/diffs/) of changes since release 20.0 (the previous release that could be used on Android).
 
 ## Significant API additions and changes
 
@@ -93,7 +94,8 @@ New immutable primitive array types! Think of these as `ImmutableList` for primi
 
 ### common.graph
 
-A variety of changes here. See [API diffs for graph](http://google.github.io/guava/releases/22.0-rc1/api/diffs/changes/pkg_com.google.common.graph.html).
+- All `common.graph` methods that previously accepted `Object` for nodes/edges now require the specified node/edge type. This breaks all custom implementations of `Graph`, `Network` and `ValueGraph`.
+- `ValueGraph` no longer extends `Graph`; `Graphs.equivalence()` has been deprecated in favor of the more usual `equals()` methods on each interface (now that `ValueGraph` and `Graph` no longer need to have compatible definitions).
 
 ### common.hash
 
