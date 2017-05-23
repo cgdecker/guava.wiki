@@ -6,9 +6,9 @@ It's especially important when using Guava in Android applications to [[use ProG
 
 # Older JDKs
 
-For the medium-term future, Guava users who need to compile with JDK 7 on the server can use the Android flavor, which has no Android-specific dependencies. At some point in the future, when Android diverges sufficiently from JDK 7, Guava may stop providing a JDK 7-compatible flavor, at which time those users will have to stay with the latest prior version.
+For the medium-term future, Guava users who need to target JDK 7 can use the Android flavor, which has no Android-specific dependencies. At some point in the future, when Android diverges sufficiently from JDK 7, Guava may stop providing a JDK 7-compatible flavor, at which time those users will have to stay with the latest prior version.
 
-Guava users who need to compile with JDK 6 will have to stay on v20.0.
+Guava users who need to target JDK 6 will have to stay on v20.0.
 
 # GWT
 
