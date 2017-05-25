@@ -36,14 +36,14 @@ graph.addEdge(nodeU, nodeV, edgeUV);
 ```
 
 *   `nodeU` and `nodeV` are mutually **adjacent**
-*   `edgeUV` is **incident** to each of `nodeU` and `nodeV`
+*   `edgeUV` is **incident** to `nodeU` and to `nodeV` (and vice versa)
 
 If `graph` is directed, then:
 
 *   `nodeU` is a **predecessor** of `nodeV`
 *   `nodeV` is a **successor** of `nodeU`
-*   `edgeUV` is an **outgoing** edge of `nodeU`
-*   `edgeUV` is an **incoming** edge of `nodeV`
+*   `edgeUV` is an **outgoing** edge (or out-edge) of `nodeU`
+*   `edgeUV` is an **incoming** edge (or in-edge) of `nodeV`
 *   `nodeU` is a **source** of `edgeUV`
 *   `nodeV` is a **target** of `edgeUV`
 
@@ -60,6 +60,29 @@ A **self-loop** is an edge that connects a node to itself; equivalently, it is
 an edge whose endpoints are the same node. If a self-loop is directed, it is
 both an outgoing and incoming edge of its incident node, and its incident node
 is both a source and a target of the self-loop edge.
+
+Two edges are **parallel** if they connect the same nodes in the same order (if
+any), and **antiparallel** if they connect the same nodes in the opposite order.
+(Undirected edges cannot be antiparallel.)
+
+Given this example:
+
+```java
+directedGraph.addEdge(nodeU, nodeV, edgeUV_a);
+directedGraph.addEdge(nodeU, nodeV, edgeUV_b);
+directedGraph.addEdge(nodeV, nodeU, edgeVU);
+
+undirectedGraph.addEdge(nodeU, nodeV, edgeUV_a);
+undirectedGraph.addEdge(nodeU, nodeV, edgeUV_b);
+undirectedGraph.addEdge(nodeV, nodeU, edgeVU);
+
+```
+
+In `directedGraph`, `edgeUV_a` and `edgeUV_b` are mutually parallel, and each is
+antiparallel with `edgeVU`.
+
+In `undirectedGraph`, each of `edgeUV_a`, `edgeUV_b`, and `edgeVU` is mutually
+parallel with the other two.
 
 ## Capabilities
 
@@ -104,6 +127,10 @@ comparing graphs).
 
 ## Graph Types
 
+There are three top-level graph interfaces, that are distinguished by their
+representation of edges: `Graph`, `ValueGraph`, and `Network`.  These are
+sibling types, i.e., none is a subtype of any of the others.
+
 ### Graph
 
 [`Graph`] is the simplest and most fundamental graph type. It defines the
@@ -112,36 +139,47 @@ low-level operators for dealing with node-to-node relationships, such as
 first-class unique objects; you can think of them as analogous to `Map` keys
 into the `Graph` internal data structures.
 
-Example use case: `Graph<BuildTarget>`, that represents the dependencies between
-`BuildTarget` entities.
+The edges of a `Graph` are completely anonymous; they are defined only
+in terms of their endpoints.
+
+Example use case: `Graph<Airport>`, whose edges connect the airports between
+which one can take a direct flight.
 
 ### ValueGraph
 
-[`ValueGraph`] is a subtype of [`Graph`] that associates arbitrary values with
-edges, similar to the values in a `Map`. Edge values are _not_ required to be
-unique (as nodes are).
+[`ValueGraph`] has all the node-related methods that [`Graph`] does, but adds
+a couple of methods that retrieve a value for a specified edge.
 
-Example use case: `ValueGraph<Airport, TransitTime>`, a directed graph whose
-`TransitTime` objects each represent the time required to travel from a source
-`Airport` to a destination `Airport`. Since the transit times between two
-different pairs of airports can be equal, this makes `ValueGraph` a better fit
-than a `Network` would be.
+The edges of a `ValueGraph` each have an associated user-specified value.
+These values need not be unique (as nodes are); the relationship between a
+`ValueGraph` and a `Graph` is analogous to that between a `Map` and a `Set`;
+a `Graph`'s edges are a set of pairs of endpoints, and a `ValueGraph`'s edges
+are a map from pairs of endpoints to values.)
+
+[`ValueGraph`] provides an `asGraph()` method which returns a `Graph` view of
+the `ValueGraph`. This allows methods which operate on `Graph` instances to
+function for `ValueGraph` instances as well.
+
+Example use case: `ValueGraph<Airport, Integer>`, whose edges values represent
+the time required to travel between the two `Airport`s that the edge connects.
 
 ### Network
 
-[`Network`] is an independent graph type (neither a subtype nor a supertype of
-`Graph`) that has all the node-related methods that `Graph` does, but also has
-first-class (unique) edge objects. The uniqueness constraint for edges allows
-[`Network`] to natively support parallel edges, as well as methods to work with
-edges and node-to-edge relationships, such as `outEdges(node)`,
+[`Network`] has all the node-related methods that `Graph` does, but adds methods
+that work with edges and node-to-edge relationships, such as `outEdges(node)`,
 `incidentNodes(edge)`, and `edgesConnecting(nodeU, nodeV)`.
+
+The edges of a `Network` are first-class (unique) objects, just as nodes are
+in all graph types. The uniqueness constraint for edges allows
+[`Network`] to natively support parallel edges, as well as the methods relating
+to edges and node-to-edge relationships.
 
 [`Network`] provides an `asGraph()` method which returns a `Graph` view of the
 `Network`. This allows methods which operate on `Graph` instances to function
 for `Network` instances as well.
 
-Example use case: `Network<Webpage, Link>`, that represents the relationships
-between web pages as mediated by specific hyperlinks.
+Example use case: `Network<Airport, Flight>`, in which the edges represent the
+specific flights that one can take to get from one airport to another.
 
 ### Choosing the right graph type
 
@@ -364,39 +402,45 @@ if (graph.nodes().contains(1)) {  // evaluates to "true"
 }
 ```
 
-### `equals()`, `hashCode()`, and graph equivalence
+### Graph `equals()` and graph equivalence
 
-`common.graph`'s graph implementations define `equals()` in terms of reference
-equality: that is, two graphs are considered equal if they are the same object.
-While this is the default behavior for `Object.equals()`, it's unusual for
-collection-type classes. However, since we have different potential criteria for
-comparing graphs (for example: should we consider edge objects/values, or just
-consider the graph's topology?), we decided to decouple the behavior of
-`equals()` from the comparison of the graphs' contents.
+As of Guava 22, `common.graph`'s graph types each define `equals()` in a way
+that makes sense for the particular type:
 
-Similarly, `hashCode()` is defined in our implementations to be the output of
-`System.identityHashCode(this)`, i.e., the default behavior for
-`Object.hashCode()`.
+*   `Graph.equals()` defines two `Graph`s to be equal if they have the same node
+    and edge sets (that is, each edge has the same endpoints and same direction
+    in both graphs).
+*   `ValueGraph.equals()` defines two `ValueGraph`s to be equal if they have the
+    same node and edge sets, and equal edges have equal values.
+*   `Network.equals()` defines two `Network`s to be equal if they have the same
+    node and edge sets, and each edge object has connects the same nodes in the
+    same direction (if any).
 
-If you want to compare two graphs based on their structural properties, use the
-[`Graphs`]`.equivalent()` utilities; there are overloads for `Graph`,
-`ValueGraph`, and `Network` arguments.
+In addition, for each graph type, two graphs can be equal only if their edges
+have the same directedness (both graphs are directed or both are undirected).
+
+Of course, `hashCode()` is defined consistently with `equals()` for each graph
+type.
+
+If you want to compare two `Network`s or two `ValueGraph`s based only on
+connectivity, or to compare a `Network` or a `ValueGraph` to a `Graph`, you
+can use the `Graph` view that `Network` and `ValueGraph` provide:
 
 ```java
 Graph<Integer> graph1, graph2;
 ValueGraph<Integer, Double> valueGraph1, valueGraph2;
 Network<Integer, MyEdge> network1, network2;
-...
-// compare based on node relationships only
-if (Graphs.equivalent(graph1, graph2)) { ... }
-if (Graphs.equivalent((Graph) valueGraph1, (Graph) valueGraph2)) { ... }
-if (Graphs.equivalent(network1.asGraph(), network2.asGraph())) { ... }
 
-// compare based on node relationships and edge values
-if (Graphs.equivalent(valueGraph1, valueGraph2)) { ... }
+// compare based on nodes and node relationships only
+if (graph1.equals(graph2)) { ... }
+if (valueGraph1.asGraph().equals(valueGraph2.asGraph())) { ... }
+if (network1.asGraph().equals(graph1.asGraph())) { ... }
 
-// compare based on node relationships and edge identities
-if (Graphs.equivalent(network1, network2)) { ... }
+// compare based on nodes, node relationships, and edge values
+if (valueGraph1.equals(valueGraph2)) { ... }
+
+// compare based on nodes, node relationships, and edge identities
+if (network1.equals(network2)) { ... }
 ```
 
 ### Accessor methods
@@ -414,8 +458,10 @@ Accessors which return collections:
 Accessors will throw `IllegalArgumentException` if passed an element that is not
 in the graph.
 
-Accessors take `Object` parameters rather than generic type specifiers to match
-the pattern established by the Java Collections Framework.
+While some Java Collection Framework methods such as `contains()` take `Object`
+parameters rather than the appropriate generic type specifier, as of Guava 22,
+the `common.graph` methods take the generic type specifiers to improve type
+safety.
 
 ### Synchronization
 
