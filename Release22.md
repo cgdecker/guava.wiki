@@ -114,3 +114,7 @@ New immutable primitive array types! Think of these as `ImmutableList` for primi
 
 - `CheckedFuture`: Deprecated. (See the [javadoc](http://google.github.io/guava/releases/22.0-rc1/api/docs/com/google/common/util/concurrent/CheckedFuture.html) for details.)
 - `TimeLimiter`: `callWithTimeout` (taking a `boolean interruptible`) deprecated; `callWithTimeout`, `callUninterruptiblyWithTimeout`, `runWithTimeout` and `runUninterruptiblyWithTimeout` added.
+
+## Additional changes
+
+Guava's dependencies on some annotation-only libraries are no longer `<optional>true</optional>`. This makes them available at runtime and at compile time for libraries that compile against Guava. This fixes some projects' compile errors ([#2721](https://github.com/google/guava/issues/2721)), but it may introduce dependency conflicts into other projects ([#2824](https://github.com/google/guava/issues/2824)). If you see dependency conflicts, we believe you should be safe excluding all but the newest version of each of the annotation libraries.
