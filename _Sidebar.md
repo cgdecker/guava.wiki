@@ -22,6 +22,7 @@
       * [[Table|NewCollectionTypesExplained#table]]
       * [[ClassToInstanceMap|NewCollectionTypesExplained#classtoinstancemap]]
       * [[RangeSet|NewCollectionTypesExplained#rangeset]]
+      * [[RangeMap|NewCollectionTypesExplained#rangemap]]
     * [[Utility Classes|CollectionUtilitiesExplained]]
       * [[Iterables|CollectionUtilitiesExplained#iterables]]
       * [[Lists|CollectionUtilitiesExplained#lists]]
