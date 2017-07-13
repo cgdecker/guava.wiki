@@ -153,6 +153,8 @@ return ImmutableMultiset.copyOf(elems1).equals(ImmutableMultiset.copyOf(elems2))
 
 which is linear-time, linear-memory, and makes those costs obvious up front.
 
+If you're trying to check for order-independent `List` equality in a test, use [Truth](https://github.com/google/truth) and `assertThat(actualList).containsExactlyElementsIn(expectedList)`.
+
 ### `Iterables.countMatching(Iterable, Predicate)`
 A fully equivalent solution is
 ```
