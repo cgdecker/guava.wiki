@@ -56,7 +56,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 - New types: `SuccessorsFunction`/`PredecessorsFunction`
   - These interfaces are each supertypes of `Graph`/`ValueGraph`/`Network`. They have a few purposes:
-    - scaffolding for migrating the capabilities of `GraphTraverser`/`TreeTraverser` into `common.graph`
+    - scaffolding for migrating the capabilities of `TreeTraverser` into `common.graph`
     - facilitating users using their own graph data structures (when they don’t need the full `common.graph` API)
 - New methods on `Network` for the case when there is known to be at most one edge connecting two nodes
   - `java.util.Optional<E> edgeConnecting(N nodeU, N nodeV)`: Java 8 version only
