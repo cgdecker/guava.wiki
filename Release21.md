@@ -23,7 +23,7 @@ See [[UseGuavaInYourBuild]] for help integrating Guava into your build environme
 
 ## Java 8!
 
-**Important:** Guava 21.0 _requires_ Java 8. If you need Java 6, 7 or Android compatibility, use Guava 20.0 for now. Guava 22.0 and on will introduce a Java 6/Android compatible backport of Guava that includes all of the latest changes that don't require Java 8.
+**Important:** Guava 21.0 _requires_ Java 8. If you need Java 7 or Android compatibility, use Guava 20.0 for now. Guava 22.0 and on will introduce a Java 7/Android compatible backport of Guava that includes all of the latest changes that don't require Java 8. (As for Java 6, we don't plan to support it past 20.0.)
 
 ## Issues resolved
 
