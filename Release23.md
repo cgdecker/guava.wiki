@@ -1,5 +1,6 @@
 # Guava Release 23.0: Release Notes
 
+  * 23.0 was released on August 4, 2017.
   * 23.0-rc1 was released on July 25, 2017.
 
 (See [[ReleaseHistory]].)
@@ -8,42 +9,42 @@
 
 Java 8:
 
-  * [guava](http://google.github.io/guava/releases/23.0-rc1/api/docs/)
-  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/23.0-rc1)
+  * [guava](http://google.github.io/guava/releases/23.0/api/docs/)
+  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/23.0)
 
 Android / Java 7:
 
-  * [guava](http://google.github.io/guava/releases/23.0-rc1-android/api/docs/)
-  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/23.0-rc1-android)
+  * [guava](http://google.github.io/guava/releases/23.0-android/api/docs/)
+  * [guava-testlib](http://www.javadoc.io/doc/com.google.guava/guava-testlib/23.0-android)
 
 ## Using Guava in your project
 
 |                      | **Guava**                     | **Guava (Android)**                   | **Guava (GWT)**                   |
 |:---------------------|:------------------------------|:--------------------------------------|:----------------------------------|
-| **Maven Identifier** | [com.google.guava:guava:23.0-rc1] | [com.google.guava:guava:23.0-rc1-android] | [com.google.guava:guava-gwt:23.0-rc1] |
-| **Jar**              | [guava-23.0-rc1.jar]              | [guava-23.0-rc1-android.jar]              | [guava-gwt-23.0-rc1.jar]              |
-| **Javadoc**          | [guava-23.0-rc1-javadoc.jar]      | [guava-23.0-rc1-android-javadoc.jar]      | [guava-gwt-23.0-rc1-javadoc.jar]      |
-| **Sources**          | [guava-23.0-rc1-sources.jar]      | [guava-23.0-rc1-android-sources.jar]      | [guava-gwt-23.0-rc1-sources.jar]      |
+| **Maven Identifier** | [com.google.guava:guava:23.0] | [com.google.guava:guava:23.0-android] | [com.google.guava:guava-gwt:23.0] |
+| **Jar**              | [guava-23.0.jar]              | [guava-23.0-android.jar]              | [guava-gwt-23.0.jar]              |
+| **Javadoc**          | [guava-23.0-javadoc.jar]      | [guava-23.0-android-javadoc.jar]      | [guava-gwt-23.0-javadoc.jar]      |
+| **Sources**          | [guava-23.0-sources.jar]      | [guava-23.0-android-sources.jar]      | [guava-gwt-23.0-sources.jar]      |
 
 See [[UseGuavaInYourBuild]] for help integrating Guava into your build environment.
 
-[com.google.guava:guava:23.0-rc1]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C23.0-rc1%7Cbundle
-[com.google.guava:guava:23.0-rc1-android]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C23.0-rc1-android%7Cbundle
-[com.google.guava:guava-gwt:23.0-rc1]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava-gwt%7C23.0-rc1%7Cbundle
-[guava-23.0-rc1.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-rc1/guava-23.0-rc1.jar
-[guava-23.0-rc1-android.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-rc1-android/guava-23.0-rc1-android.jar
-[guava-gwt-23.0-rc1.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/23.0-rc1/guava-gwt-23.0-rc1.jar
-[guava-23.0-rc1-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-rc1/guava-23.0-rc1-javadoc.jar
-[guava-23.0-rc1-android-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-rc1-android/guava-23.0-rc1-android-javadoc.jar
-[guava-gwt-23.0-rc1-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/23.0-rc1/guava-gwt-23.0-rc1-javadoc.jar
-[guava-23.0-rc1-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-rc1/guava-23.0-rc1-sources.jar
-[guava-23.0-rc1-android-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-rc1-android/guava-23.0-rc1-android-sources.jar
-[guava-gwt-23.0-rc1-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/23.0-rc1/guava-gwt-23.0-rc1-sources.jar
+[com.google.guava:guava:23.0]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C23.0%7Cbundle
+[com.google.guava:guava:23.0-android]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava%7C23.0-android%7Cbundle
+[com.google.guava:guava-gwt:23.0]: http://search.maven.org/#artifactdetails%7Ccom.google.guava%7Cguava-gwt%7C23.0%7Cbundle
+[guava-23.0.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0/guava-23.0.jar
+[guava-23.0-android.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-android/guava-23.0-android.jar
+[guava-gwt-23.0.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/23.0/guava-gwt-23.0.jar
+[guava-23.0-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0/guava-23.0-javadoc.jar
+[guava-23.0-android-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-android/guava-23.0-android-javadoc.jar
+[guava-gwt-23.0-javadoc.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/23.0/guava-gwt-23.0-javadoc.jar
+[guava-23.0-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0/guava-23.0-sources.jar
+[guava-23.0-android-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava/23.0-android/guava-23.0-android-sources.jar
+[guava-gwt-23.0-sources.jar]: http://search.maven.org/remotecontent?filepath=com/google/guava/guava-gwt/23.0/guava-gwt-23.0-sources.jar
 
 ## API Changes
 
-- Java 8: [Full JDiff Report](http://google.github.io/guava/releases/23.0-rc1/api/diffs/) of changes since release 22.0.
-- Android: [Full JDiff Report](http://google.github.io/guava/releases/23.0-rc1-android/api/diffs/) of changes since release 22.0.
+- Java 8: [Full JDiff Report](http://google.github.io/guava/releases/23.0/api/diffs/) of changes since release 22.0.
+- Android: [Full JDiff Report](http://google.github.io/guava/releases/23.0-android/api/diffs/) of changes since release 22.0.
 
 ## Significant API additions and changes
 
