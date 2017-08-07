@@ -1,6 +1,6 @@
 | Release | Date | javadoc | API changes |
 |:--------|:-----|:--------|:------------|
-| [[23.0-rc1|Release23]] | 2017-07-25 | [javadoc](http://google.github.io/guava/releases/23.0-rc1/api/docs/) ([android](http://google.github.io/guava/releases/23.0-rc1-android/api/docs/)) | [API changes](http://google.github.io/guava/releases/23.0-rc1/api/diffs/) ([android](http://google.github.io/guava/releases/23.0-rc1-android/api/diffs/)) |
+| [[23.0|Release23]] | 2017-08-04 | [javadoc](http://google.github.io/guava/releases/23.0/api/docs/) ([android](http://google.github.io/guava/releases/23.0-android/api/docs/)) | [API changes](http://google.github.io/guava/releases/23.0/api/diffs/) ([android](http://google.github.io/guava/releases/23.0-android/api/diffs/)) |
 | [[22.0|Release22]] | 2017-05-22 | [javadoc](http://google.github.io/guava/releases/22.0/api/docs/) ([android](http://google.github.io/guava/releases/22.0-android/api/docs/)) | [API changes](http://google.github.io/guava/releases/22.0/api/diffs/) ([android](http://google.github.io/guava/releases/22.0-android/api/diffs/)) |
 | [[21.0|Release21]] | 2017-01-12 | [javadoc](http://google.github.io/guava/releases/21.0/api/docs/) | [API changes](http://google.github.io/guava/releases/21.0/api/diffs/) |
 | [[20.0|Release20]] | 2016-10-28 | [javadoc](http://google.github.io/guava/releases/20.0/api/docs/) | [API changes](http://google.github.io/guava/releases/20.0/api/diffs/) |
