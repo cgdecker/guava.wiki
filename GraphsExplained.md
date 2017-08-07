@@ -131,6 +131,14 @@ There are three top-level graph interfaces, that are distinguished by their
 representation of edges: `Graph`, `ValueGraph`, and `Network`.  These are
 sibling types, i.e., none is a subtype of any of the others.
 
+Each of these "top-level" interfaces extends [`SuccessorsFunction`] and
+[`PredecessorsFunction`].  These interfaces are meant to be used as the type of
+a parameter to graph algorithms (such as breadth first traversal) that only need
+a way of accessing the successors/predecessors of a node in a graph.  This
+is especially useful in cases where the owner of a graph already has a
+representation that works for them and doesn't particularly want to serialize
+their representation into a `common.graph` type just to run one graph algorithm.
+
 ### Graph
 
 [`Graph`] is the simplest and most fundamental graph type. It defines the
@@ -732,3 +740,5 @@ the greatest impact.
 [`NetworkBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/NetworkBuilder.html
 [`ImmutableGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ImmutableGraph.html
 [`ImmutableNetwork`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ImmutableNetwork.html
+[`SuccessorsFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/SuccessorsFunction.html
+[`PredecessorsFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/PredecessorsFunction.html
