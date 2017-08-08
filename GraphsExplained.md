@@ -565,8 +565,30 @@ graph.nodes().contains(node);
 
 ### Is there an edge between nodes `u` and `v` (that are known to be in the graph)?
 
+In the case where the graph is undirected, the ordering of the arguments `u`
+and `v` in the examples below is irrelevant.
+
 ```java
+// This is the preferred syntax since 23.0 for all graph types.
+graphs.hasEdgeConnecting(u, v);
+
+// These are equivalent (to each other and to the above expression).
 graph.successors(u).contains(v);
+graph.predecessors(v).contains(u);
+
+// This is equivalent to the expressions above if the graph is undirected.
+graph.adjacentNodes(u).contains(v);
+
+// This works only for Networks.
+!network.edgesConnecting(u, v).isEmpty();
+
+// This works only if "network" has at most a single edge connecting u to v.
+network.edgeConnecting(u, v).isPresent();  // Java 8 only
+network.edgeConnectingOrNull(u, v) != null;
+
+// These work only for ValueGraphs.
+valueGraph.edgeValue(u, v).isPresent();  // Java 8 only
+valueGraph.edgeValueOrDefault(u, v, null) != null;
 ```
 
 ### Basic `Graph` example
