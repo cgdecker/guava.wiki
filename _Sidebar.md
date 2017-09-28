@@ -114,6 +114,7 @@
     * [[Dynamic Proxies|ReflectionExplained#dynamic-proxies]]
     * [[ClassPath|ReflectionExplained#classpath]]
   * [[Releases|ReleaseHistory]]
+    * [[Release Policy|ReleasePolicy]]
     * [[Release 23|Release23]]
     * [[Release 22|Release22]]
     * [[Release 21|Release21]]
