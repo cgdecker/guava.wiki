@@ -17,7 +17,7 @@ Whether or not an API is annotated with `@Beta` is not taken into account when d
 
 ### Flavors
 
-Guava is currently released in two flavors: JRE and Android. For each release starting with release 23.1, there are two different version numbers available in Maven Central: `<version>-jre` and `<version>-android`. The JRE flavor currently targets Java 8, while the Android flavor currently targets an Android (API level 14) compatible subset of Java 7. The Android flavor does not _require_ Android, it is merely Android compatible and, to some extent, optimized for use on Android. Code depending on Guava that wants to be compatible with both Android and JRE should use the Android flavor.
+Guava is currently released in two flavors: JRE and Android. For each release starting with release 23.1, there are two different version numbers available in Maven Central: `<version>-jre` and `<version>-android`. The JRE flavor currently targets Java 8, while the Android flavor currently targets an Android (API level 14) compatible subset of Java 7. The Android flavor does not _require_ Android, it is merely Android compatible and, to some extent, optimized for use on Android. Code depending on Guava that wants to be compatible with both Android and JRE should use the Android flavor. See [[Compatibility]] for more information.
 
 ## Release Candidates
 
