@@ -1,6 +1,6 @@
 # Android
 
-Starting with v21.0, Guava requires JDK 8. Starting with v22.0, Guava has an Android flavor as well, which you can use by appending `-android` to the version string when [building][UseGuavaInYourBuild].
+Starting with v21.0, Guava requires JDK 8. Starting with v22.0, Guava has an Android flavor as well, which you can use by appending `-android` to the version string when [building](UseGuavaInYourBuild).
 
 It's especially important when using Guava in Android applications to [[use ProGuard|UsingProGuardWithGuava]] to strip out the parts of Guava that aren't used. Guava is one of the [most common](http://www.appbrain.com/stats/libraries/details/guava/google-guava) dependencies for Android applications.
 
