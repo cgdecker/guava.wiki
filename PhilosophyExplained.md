@@ -63,12 +63,12 @@ All this said, @Beta features _tend_ to remain relatively stable.  If we decide 
 On the other hand, if you want something taken out of @Beta, _file an issue._  We generally promote features out of @Beta only when it's specifically requested, so if you don't ask, it won't happen.
 
 ## Non-Beta APIs
-Deprecated non-beta APIs will be removed two years after the
-release in which they are first deprecated. You must fix your
-references before this time. If you don't, any manner of breakage
-could result (you are not guaranteed a compilation error).
-
-Guava originated from the now-defunct Google Collections API.  However,  the Google Collections API is now old enough that some parts have gone through the two-year deprecation period and been deleted.  If you are still using Google Collections, and have problems migrating, ask for help on the mailing list.
+APIs without `@Beta` will remain binary-compatible for the indefinite
+future. (Previously, we sometimes removed such APIs after a deprecation period.
+The last release to remove non-`@Beta` APIs was Guava 21.0.) Even `@Deprecated`
+APIs will remain (again, unless they are `@Beta`). We have no plans to start
+removing things again, but officially, we're leaving our options open in case
+of surprises (like, say, a serious security problem).
 
 # Support and Feedback
 The Guava community is very active.  Generally speaking:
