@@ -250,7 +250,7 @@ You can view any `Cache` as a `ConcurrentMap` using its `asMap` view, but how th
 
   * `cache.asMap()` contains all entries that are _currently loaded_ in the cache.  So, for example, `cache.asMap().keySet()` contains all the currently loaded keys.
   * `asMap().get(key)` is essentially equivalent to `cache.getIfPresent(key)`, and never causes values to be loaded.  This is consistent with the `Map` contract.
-  * Access time is reset by all cache read and write operations (including `Cache.asMap().get(Object)` and `Cache.asMap().put(K, V)`), but not by `containsKey(Object)`, nor by operations on the collection-views of `Cache.asMap()`.  So, for example, iterating through `cache.entrySet()` does not reset access time for the entries you retrieve.
+  * Access time is reset by all cache read and write operations (including `Cache.asMap().get(Object)` and `Cache.asMap().put(K, V)`), but not by `containsKey(Object)`, nor by operations on the collection-views of `Cache.asMap()`.  So, for example, iterating through `cache.asMap().entrySet()` does not reset access time for the entries you retrieve.
 
 # Interruption
 
