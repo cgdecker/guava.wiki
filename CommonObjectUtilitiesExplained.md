@@ -1,24 +1,39 @@
 # Object common methods
-## equals
-When your object fields can be `null`, implementing `Object.equals` can be a pain, because you have to check separately for `null`.  Using <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Objects.html#equal(java.lang.Object, java.lang.Object)'><code>Objects.equal</code></a> lets you perform `equals` checks in a null-sensitive way, without risking a `NullPointerException`.
 
-```
+## equals
+
+When your object fields can be `null`, implementing `Object.equals` can be a
+pain, because you have to check separately for `null`. Using [`Objects.equal`]
+lets you perform `equals` checks in a null-sensitive way, without risking a
+`NullPointerException`.
+
+```java
 Objects.equal("a", "a"); // returns true
 Objects.equal(null, "a"); // returns false
 Objects.equal("a", null); // returns false
 Objects.equal(null, null); // returns true
 ```
 
-_Note_: The newly introduced `Objects` class in JDK 7 provides the equivalent <a href='http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#equals(java.lang.Object, java.lang.Object)'><code>Objects.equals</code></a> method.
+_Note_: The newly introduced `Objects` class in JDK 7 provides the equivalent
+[`Objects.equals`] method.
 
 ## hashCode
-Hashing all the fields of an `Object` should be simpler.  Guava's <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Objects.html#hashCode(java.lang.Object...)'><code>Objects.hashCode(Object...)</code></a> creates a sensible, order-sensitive hash for the specified sequence of fields.  Use `Objects.hashCode(field1, field2, ..., fieldn)` instead of building the hash by hand.
 
-_Note_: The newly introduced `Objects` class in JDK 7 provides the equivalent <a href='http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#hash(java.lang.Object...)'><code>Objects.hash(Object...)</code></a>.
+Hashing all the fields of an `Object` should be simpler. Guava's
+[`Objects.hashCode(Object...)`] creates a sensible, order-sensitive hash for the
+specified sequence of fields. Use `Objects.hashCode(field1, field2, ...,
+fieldn)` instead of building the hash by hand.
+
+_Note_: The newly introduced `Objects` class in JDK 7 provides the equivalent
+[`Objects.hash(Object...)`].
 
 ## toString
-A good `toString` method can be invaluable in debugging, but is a pain to write.  Use [MoreObjects.toStringHelper](http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#toStringHelper(java.lang.Object)) to easily create a useful `toString`.  Some simple examples include:
-```
+
+A good `toString` method can be invaluable in debugging, but is a pain to write.
+Use [`MoreObjects.toStringHelper()`] to easily create a useful `toString`. Some
+simple examples include:
+
+```java
    // Returns "ClassName{x=1}"
    MoreObjects.toStringHelper(this)
        .add("x", 1)
@@ -31,13 +46,16 @@ A good `toString` method can be invaluable in debugging, but is a pain to write.
 ```
 
 ## compare/compareTo
-Implementing a `Comparator`, or implementing the `Comparable` interface directly, can be a pain.  Consider:
-```
+
+Implementing a `Comparator`, or implementing the `Comparable` interface
+directly, can be a pain. Consider:
+
+```java
 class Person implements Comparable<Person> {
   private String lastName;
   private String firstName;
   private int zipCode;
-  
+
   public int compareTo(Person other) {
     int cmp = lastName.compareTo(other.lastName);
     if (cmp != 0) {
@@ -52,13 +70,15 @@ class Person implements Comparable<Person> {
 }
 ```
 
-This code is easily messed up, tricky to scan for bugs, and unpleasantly verbose.  We should be able to do better.
+This code is easily messed up, tricky to scan for bugs, and unpleasantly
+verbose. We should be able to do better.
 
-For this purpose, Guava provides <a href='http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ComparisonChain.html'><code>ComparisonChain</code></a>.
+For this purpose, Guava provides [`ComparisonChain`].
 
-`ComparisonChain` performs a "lazy" comparison: it only performs comparisons until it finds a nonzero result, after which it ignores further input.
+`ComparisonChain` performs a "lazy" comparison: it only performs comparisons
+until it finds a nonzero result, after which it ignores further input.
 
-```
+```java
    public int compareTo(Foo that) {
      return ComparisonChain.start()
          .compare(this.aString, that.aString)
@@ -68,4 +88,16 @@ For this purpose, Guava provides <a href='http://google.github.io/guava/releases
    }
 ```
 
-This fluent idiom is much more readable, less prone to accidental typos, and smart enough not to do more work than it must.  Additional comparison utilities can be found in Guava's "fluent Comparator" class Ordering, explained [[here|OrderingExplained]].
+This fluent idiom is much more readable, less prone to accidental typos, and
+smart enough not to do more work than it must. Additional comparison utilities
+can be found in Guava's "fluent Comparator" class [`Ordering`], explained
+[here][ordering].
+
+[`Objects.equal`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Objects.html#equal(java.lang.Object,%20java.lang.Object)
+[`Objects.equals`]: http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#equals(java.lang.Object,%20java.lang.Object)
+[`Objects.hashCode(Object...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Objects.html#hashCode(java.lang.Object...)
+[`Objects.hash(Object...)`]: http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#hash(java.lang.Object...)
+[`MoreObjects.toStringHelper()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#toStringHelper(java.lang.Object)
+[`ComparisonChain`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ComparisonChain.html
+[`Ordering`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html
+[ordering]: OrderingExplained

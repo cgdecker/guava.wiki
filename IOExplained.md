@@ -55,16 +55,18 @@ same set of methods no matter what that source happens to be.
 
 Guava provides a number of source and sink implementations:
 
-**Bytes**                                    | **Chars**
-:------------------------------------------- | :--------
-[`Files.asByteSource(File)`]                 | [`Files.asCharSource(File, Charset)`]
-[`Files.asByteSink(File, FileWriteMode...)`] | [`Files.asCharSink(File, Charset, FileWriteMode...)`]
-[`Resources.asByteSource(URL)`]              | [`Resources.asCharSource(URL, Charset)`]
-[`ByteSource.wrap(byte[])`][ByteSource.wrap] | [`CharSource.wrap(CharSequence)`]
-[`ByteSource.concat(ByteSource...)`]         | [`CharSource.concat(CharSource...)`]
-[`ByteSource.slice(long, long)`]             | N/A
-N/A                                          | [`ByteSource.asCharSource(Charset)`]
-N/A                                          | [`ByteSink.asCharSink(Charset)`]
+**Bytes**                                       | **Chars**
+:---------------------------------------------- | :--------
+[`Files.asByteSource(File)`]                    | [`Files.asCharSource(File, Charset)`]
+[`Files.asByteSink(File, FileWriteMode...)`]    | [`Files.asCharSink(File, Charset, FileWriteMode...)`]
+[`MoreFiles.asByteSource(Path, OpenOption...)`] | [`MoreFiles.asCharSource(Path, Charset, OpenOption...)`]
+[`MoreFiles.asByteSink(Path, OpenOption...)`]   | [`MoreFiles.asCharSink(Path, Charset, OpenOption...)`]
+[`Resources.asByteSource(URL)`]                 | [`Resources.asCharSource(URL, Charset)`]
+[`ByteSource.wrap(byte[])`][ByteSource.wrap]    | [`CharSource.wrap(CharSequence)`]
+[`ByteSource.concat(ByteSource...)`]            | [`CharSource.concat(CharSource...)`]
+[`ByteSource.slice(long, long)`]                | N/A
+[`CharSource.asByteSource(Charset)`]            | [`ByteSource.asCharSource(Charset)`]
+N/A                                             | [`ByteSink.asCharSink(Charset)`]
 
 In addition, you can extend the source and sink classes yourself to create new
 implementations.
@@ -106,40 +108,41 @@ These methods are all named:
 
 ##### Source operations
 
-| **`ByteSource`**                   | **`CharSource`**                      |
-| :--------------------------------- | :------------------------------------ |
-| [`byte[] read()`][ByteSource.read] | [`String read()`]                     |
-| N/A                                | [`ImmutableList<String> readLines()`] |
-| N/A                                | [`String readFirstLine()`]            |
-| [`long copyTo(ByteSink)`]          | [`long copyTo(CharSink)`]             |
-| [`long copyTo(OutputStream)`]      | [`long copyTo(Appendable)`]           |
-| [`long size()`]                    | [`long length()`]                     |
+| **`ByteSource`**                          | **`CharSource`**                          |
+| :---------------------------------------- | :---------------------------------------- |
+| [`byte[] read()`][ByteSource.read]        | [`String read()`]                         |
+| N/A                                       | [`ImmutableList<String> readLines()`]     |
+| N/A                                       | [`String readFirstLine()`]                |
+| [`long copyTo(ByteSink)`]                 | [`long copyTo(CharSink)`]                 |
+| [`long copyTo(OutputStream)`]             | [`long copyTo(Appendable)`]               |
+| [`Optional<Long> sizeIfKnown()`]          | [`Optional<Long> lengthIfKnown()`]        |
+| [`long size()`]                           | [`long length()`]                         |
 | [`boolean isEmpty()`][ByteSource.isEmpty] | [`boolean isEmpty()`][CharSource.isEmpty] |
 | [`boolean contentEquals(ByteSource)`]     | N/A                                       |
-| [`HashCode hash(HashFunction)`]    | N/A                                   |
+| [`HashCode hash(HashFunction)`]           | N/A                                       |
 
 ##### Sink operations
 
-| **`ByteSink`**                  | **`CharSink`**                       |
-| :------------------------------ | :----------------------------------- |
-| [`void write(byte[])`][ByteSink.write] | [`void write(CharSequence)`]  |
-| [`long writeFrom(InputStream)`] | [`long writeFrom(Readable)`]         |
-| N/A                             | [`void writeLines(Iterable<? extends CharSequence>)`]         |
-| N/A                             | [`void writeLines(Iterable<? extends CharSequence>, String)`] |
+| **`ByteSink`**                         | **`CharSink`**                                                |
+| :------------------------------------- | :------------------------------------------------------------ |
+| [`void write(byte[])`][ByteSink.write] | [`void write(CharSequence)`]                                  |
+| [`long writeFrom(InputStream)`]        | [`long writeFrom(Readable)`]                                  |
+| N/A                                    | [`void writeLines(Iterable<? extends CharSequence>)`]         |
+| N/A                                    | [`void writeLines(Iterable<? extends CharSequence>, String)`] |
 
 #### Examples
 
-```
+```java
 // Read the lines of a UTF-8 text file
 ImmutableList<String> lines = Files.asCharSource(file, Charsets.UTF_8)
     .readLines();
 
 // Count distinct word occurrences in a file
 Multiset<String> wordOccurrences = HashMultiset.create(
-  Splitter.on(CharMatcher.WHITESPACE)
-    .trimResults()
-    .omitEmptyStrings()
-    .split(Files.asCharSource(file, Charsets.UTF_8).read()));
+    Splitter.on(CharMatcher.whitespace())
+        .trimResults()
+        .omitEmptyStrings()
+        .split(Files.asCharSource(file, Charsets.UTF_8).read()));
 
 // SHA-1 a file
 HashCode hash = Files.asByteSource(file).hash(Hashing.sha1());
@@ -179,8 +182,12 @@ contains a number of convenience methods that you might be interested in.
 [`CharSink`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html
 [`Files.asByteSource(File)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asByteSource-java.io.File-
 [`Files.asCharSource(File, Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asCharSource-java.io.File-java.nio.charset.Charset-
+[`MoreFiles.asByteSource(Path, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asByteSource-java.nio.file.Path-java.nio.file.OpenOption...-
+[`MoreFiles.asCharSource(Path, Charset, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asCharSource-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-
 [`Files.asByteSink(File, FileWriteMode...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asByteSink-java.io.File-com.google.common.io.FileWriteMode...-
+[`MoreFiles.asByteSink(Path, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asByteSink-java.nio.file.Path-java.nio.file.OpenOption...-
 [`Files.asCharSink(File, Charset, FileWriteMode...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asCharSink-java.io.File-java.nio.charset.Charset-com.google.common.io.FileWriteMode...-
+[`MoreFiles.asCharSink(Path, Charset, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asCharSink-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-
 [`Resources.asByteSource(URL)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Resources.html#asByteSource-java.net.URL-
 [`Resources.asCharSource(URL, Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Resources.html#asCharSource-java.net.URL-java.nio.charset.Charset-
 [ByteSource.wrap]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#wrap-byte:A-
@@ -188,6 +195,7 @@ contains a number of convenience methods that you might be interested in.
 [`ByteSource.concat(ByteSource...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#concat-com.google.common.io.ByteSource...-
 [`CharSource.concat(CharSource...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#concat-com.google.common.io.CharSource...-
 [`ByteSource.slice(long, long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#slice-long-long-
+[`CharSource.asByteSource(Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#asByteSource-java.nio.charset.Charset-
 [`ByteSource.asCharSource(Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#asCharSource-java.nio.charset.Charset-
 [`ByteSink.asCharSink(Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#asCharSink-java.nio.charset.Charset-
 [ByteSource.read]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#read--
@@ -198,6 +206,8 @@ contains a number of convenience methods that you might be interested in.
 [`long copyTo(CharSink)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo-com.google.common.io.CharSink-
 [`long copyTo(OutputStream)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo-java.io.OutputStream-
 [`long copyTo(Appendable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo-java.lang.Appendable-
+[`Optional<Long> sizeIfKnown()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#sizeIfKnown--
+[`Optional<Long> lengthIfKnown()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#lengthIfKnown--
 [`long size()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#size--
 [`long length()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#length--
 [ByteSource.isEmpty]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#isEmpty--

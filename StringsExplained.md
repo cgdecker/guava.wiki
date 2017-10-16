@@ -1,3 +1,5 @@
+# String utilities
+
 ## Joiner
 
 Joining together a sequence of strings with a separator can be unnecessarily
@@ -122,7 +124,7 @@ To simplify this morass, we developed `CharMatcher`.
 Intuitively, you can think of a `CharMatcher` as representing a particular class
 of characters, like digits or whitespace. Practically speaking, a `CharMatcher`
 is just a boolean predicate on characters -- indeed, `CharMatcher` implements
-[[Predicate&lt;Character&gt;|FunctionalExplained#predicate]] -- but because it
+[`Predicate<Character>`] -- but because it
 is so common to refer to "all whitespace characters" or "all lowercase letters,"
 Guava provides this specialized syntax and API for characters.
 
@@ -294,3 +296,4 @@ other programs.
 [`LOWER_UNDERSCORE`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_UNDERSCORE
 [`UPPER_CAMEL`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_CAMEL
 [`UPPER_UNDERSCORE`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_UNDERSCORE
+[`Predicate\<Character>`]: FunctionalExplained#predicate
