@@ -125,7 +125,7 @@ following graph variants, although they can be modeled using the existing types:
 The [`Graphs`] class provides some basic utilities (for example, copying and
 comparing graphs).
 
-## Graph Types
+## Graph Types<a name="types"></a>
 
 There are three top-level graph interfaces, that are distinguished by their
 representation of edges: `Graph`, `ValueGraph`, and `Network`.  These are
